@@ -164,7 +164,7 @@ Do those four things once and you know the whole plugin.
 - **XLSX / DOCX are parsed by the host itself** (zip + XML): no third-party library, no network, no format conversion.
 - **Markdown** — headings, bold / italic, inline code, links, lists (including task lists), **tables (with column alignment)**, quotes, fenced code (with language labels), rules and images.
 - **JSON** — a formatted source view: line numbers, branch folding (`[ … ]`), indent guides, and distinct colours for keys / strings / numbers / booleans / null. Toolbar: copy / expand all / collapse all. If parsing fails it falls back to the source and explains why.
-- **Images / PDF / HTML / audio / video** — images stream straight from `/raw` (never base64); PDF uses the browser's own reader; HTML runs in a sandboxed iframe, with its scripts, CSS and same-folder images loading; audio and video use native players.
+- **Images / PDF / HTML / audio / video** — images stream straight from `/raw` (never base64); PDF uses the browser's own reader; HTML is shown as source only, so a local page never runs inside the preview; audio and video use native players.
 - **Quick Look on Space** — select any entry and press `Space`: a centred overlay shows the content; Space or `Esc` closes it, clicking outside does too.
 
 ![Quick Look](docs/quick-look.png)
@@ -316,7 +316,7 @@ Do those four things once and you know the whole plugin.
 | Tables | `csv` `tsv` | First row as header, quoted commas supported | 200 rows |
 | Excel | `xlsx` `xlsm` | Parsed by the host (zip + XML), one tab per worksheet, first row as header | 500 rows (all worksheet columns) |
 | Word | `docx` `docm` | Parsed by the host: headings / body / bullets / tables in document order, text only | 4000 blocks; tables 200 rows × 40 columns |
-| HTML | `html` `htm` | Runs in a sandboxed iframe: CSS, JS and same-folder images load; also opens in a new window | 8 MB |
+| HTML | `html` `htm` | Shown as source text (editable); the page is never rendered | 512 KB |
 | Audio | `mp3` `wav` `m4a` `flac` `ogg` `opus` `aiff` | Native player | Browser-defined |
 | Video | `mp4` `mov` `webm` `ogv` | Native player | Browser-defined |
 | Text / code | any other text type | Monospace, read-only | 512 KB |
@@ -367,7 +367,7 @@ The decision is made from the request's origin: a loopback Host counts as local;
 
 **Authentication**
 
-- All **26 host routes** are registered on DSH's `connection` service (`ctx.connection.fetch.register`). Authentication, Host / Origin checks and the browser session are enforced by the host; the plugin implements no auth of its own.
+- All **25 host routes** are registered on DSH's `connection` service (`ctx.connection.fetch.register`). Authentication, Host / Origin checks and the browser session are enforced by the host; the plugin implements no auth of its own.
 
 **Writes**
 
@@ -380,10 +380,9 @@ The decision is made from the request's origin: a loopback Host counts as local;
 - ZIP extraction refuses any entry that tries to leave the target directory (`..`, absolute paths, symlink traversal).
 - Uploads stream to disk (never fully in memory) with a **512 MB** per-file limit; downloads are read-only.
 
-**HTML preview**
+**HTML files**
 
-- A page runs in an `allow-scripts allow-same-origin` iframe, which is the same as opening that local file in a browser: scripts execute and same-folder CSS / JS / images load.
-- Only preview HTML files you trust; network requests the page makes are not restricted by the plugin.
+- The pane shows the source and lets you edit it; scripts are never executed and nothing the page references is loaded. Use "open with default app" (or download it) to see it rendered in a browser.
 
 **Preview and listing limits**
 
@@ -468,7 +467,7 @@ There is no build step: `lib/index.js` is plain ESM and `lib/client.js` is a han
 
 | File | Purpose |
 |:--|:--|
-| `lib/index.js` | Host side: registers the 26 `/api/file-explorer` routes on DSH's `connection` service, with every path `realpath`-ed into `$HOME` |
+| `lib/index.js` | Host side: registers the 25 `/api/file-explorer` routes on DSH's `connection` service, with every path `realpath`-ed into `$HOME` |
 | `lib/client.js` | Browser side: registers the sidebar icon and the `main` panel; zero dependencies (only `react`) |
 | `cordis.patch.yml` | Bundle patch that inserts the Loader entry `dsh-file-explorer` |
 | `assets/icons/` | 12 ready-to-use two-tone SVGs (`node scripts/export-icons.mjs` exports them from `SHAPES`) |
