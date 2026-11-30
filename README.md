@@ -206,10 +206,12 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - 写入走 DSH 的 `ctx.fs`（原子写 + 版本守卫）：文件被外部改过时宿主返回 **409**，编辑器给「重新加载 / 覆盖保存」二选一，不静默覆盖。
 - 二进制扩展名（zip / 图片 / 音视频等）不给编辑入口，避免把无法往返的字节写回去。
 
-#### 7. 零依赖、零构建
+#### 7. 依赖很少、没有构建步骤
 
 - 宿主端是普通 ESM（`lib/index.js`），浏览器端是手写的 `window.__ModuleLoader__` 工厂模块（`lib/client.js`），**没有打包步骤**，改完重载页面即生效。
-- 运行时只需要 React（由 DSH 提供）；XLSX / DOCX / ZIP 的解析都在宿主用 Node 标准库完成。
+- 前端唯一的第三方依赖是终端渲染器 **@xterm/xterm**：宿主按需从 `node_modules` 交给页面，不打进 client 模块。
+- 终端另外可选装 **node-pty**（`optionalDependencies`，带 macOS / Windows 预编译，无需编译）：装上就用它开真 PTY；没装或加载失败时回退到 `python3` 中继，再不行退到管道。
+- XLSX / DOCX / ZIP 的解析都在宿主用 Node 标准库完成；终端用宿主自带的 `/usr/bin/python3` 建 PTY，不需要编译原生模块。
 
 ---
 
@@ -302,6 +304,16 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 | 文件夹额外 | **添加为工作区** |
 | 空白处 | 新建文件夹…、新建文件…、粘贴、在访达中显示当前文件夹、刷新 |
 
+#### 4.9 终端
+
+- **入口**：工具栏「排序」之后的「终端」按钮；文件夹右键「在终端打开」，直接在该目录起一个 shell。
+- **位置**：停在文件区与状态栏之间，拖动顶部把手可调高度，**最高不超过窗口一半**，高度记在浏览器里。
+- **页签**：标题栏就是标签栏 —— 每个终端一个标签（名字取目录名，完整路径在悬停提示里），**双击标签名可以改名**；点 × 关掉这个终端、点 + 再开一个；标签之间点一下就切换，切走的终端在后台继续跑。
+- **能力**：真 PTY —— 优先用 `node-pty`（macOS / Linux / Windows 的 ConPTY），没装时用 `python3` 的 `pty.fork` 中继，都可跑彩色输出与 `vim` / `top` 这类全屏程序，拖动高度会同步窗口大小；输出按 120 ms 轮询拉取，输入按 12 ms 合并发送。
+- **外观**：字号 13、行高 1.5，配色跟随界面深浅自动切换，不提供额外设置。
+- **会话**：点 × 关闭终端才结束 shell；切到会话再切回来会接回同一个 shell，屏幕内容保留；半小时无人查看的终端自动回收。
+- **限制**：仅桌面端可用（远程访问时按钮与菜单项隐藏）；同时最多保留 3 个会话。
+
 ---
 
 ### 五、可预览的文件类型
@@ -336,6 +348,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 | 移到废纸篓 | ✅ `~/.Trash` | ✅ 系统回收站（PowerShell，失败退回 `~/.Trash`） | ✅ freedesktop（`.trashinfo`，可还原） |
 | 地址栏路径 | ✅ POSIX | ✅ 盘符与 UNC | ✅ POSIX |
 | 上传整个文件夹 | ✅ | ✅ | ✅ `webkitdirectory`（Chrome / Edge / Firefox；Safari 退化为选文件） |
+| 终端 | ✅ 真 PTY（node-pty / python3） | ✅ ConPTY（装 node-pty 后；否则管道） | ✅ 真 PTY（node-pty / python3） |
 
 > ⚠️ **Windows 与 Linux 尚未实机完整验收**。两条分支按各自官方约定实现（Explorer 的 `/select,`、回收站的 `SendToRecycleBin`、freedesktop 的 `files`+`info` 目录结构），并在 `npm test` 里用「平台计划」用例模拟验证命令与路径拼接，但没有在真机点过一遍。
 
@@ -391,6 +404,11 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **Excel / Word / CSV** —— 500 行 / 4000 块（表格 200 行）/ 200 行
 - **搜索** —— 4000 个目录项、200 条命中、4 秒
 - **上传** —— 512 MB
+
+**终端**
+
+- 终端执行的是宿主机器上的命令，等同在宿主上开一个 shell；只在浏览器来自本机（回环地址）时提供，远程访问一律 403。
+- 关闭终端或面板时结束对应进程；同时最多保留 3 个会话。
 
 **Git**
 
@@ -467,7 +485,7 @@ npm test        # 宿主端 HTTP 接口测试，在 $HOME 下的临时目录里�
 | 文件 | 作用 |
 |:--|:--|
 | `lib/index.js` | Host 端：把 `/api/file-explorer` 的 25 条路由注册到 DSH `connection` 服务，路径统一 `realpath` 收敛在 `$HOME` |
-| `lib/client.js` | 浏览器端：注册左侧栏图标与 `main` 面板，零依赖（只要 `react`） |
+| `lib/client.js` | 浏览器端：注册左侧栏图标与 `main` 面板；只依赖宿主提供的 `react` 与按需加载的 xterm |
 | `cordis.patch.yml` | Bundle patch，把 Loader 条目 `dsh-file-explorer` 插入 |
 | `assets/icons/` | 12 个可直接取用的双色 SVG（`node scripts/export-icons.mjs` 从 `SHAPES` 导出） |
 | `test/host-api.test.mjs` | 宿主接口测试（含三平台命令计划） |
