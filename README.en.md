@@ -310,7 +310,8 @@ Do those four things once and you know the whole plugin.
 - **Layout**: it docks between the file list and the status bar; drag its top grip to change the height, capped at half the window, and the height is remembered.
 - **What it runs**: a real pty (via `pty.fork` in the host's `python3` on macOS / Linux), so colours and full-screen programs such as `vim` and `top` work. Output is polled every 120 ms; keystrokes are batched every 12 ms.
 - **Look**: 13 px font with a 1.5 line height, and the palette follows the app between light and dark; there are no extra settings.
-- **Limits**: desktop only (the button and menu item are hidden over a remote connection), at most three sessions, and the process ends when the terminal or panel closes.
+- **Sessions**: only the close button ends the shell. Switching to a conversation and back reattaches the same shell and keeps what was on screen, and a terminal nobody has looked at for half an hour is reclaimed.
+- **Limits**: desktop only (the button and menu item are hidden over a remote connection), at most three sessions.
 
 ---
 
