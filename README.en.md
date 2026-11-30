@@ -309,6 +309,7 @@ Do those four things once and you know the whole plugin.
 - **Where**: a Terminal button right after Sort in the toolbar, and Open in terminal on a folder context menu, which starts a shell in that directory.
 - **Layout**: it docks between the file list and the status bar; drag its top grip to change the height, capped at half the window, and the height is remembered.
 - **What it runs**: a real pty (via `pty.fork` in the host's `python3` on macOS / Linux), so colours and full-screen programs such as `vim` and `top` work. Output is polled every 120 ms; keystrokes are batched every 12 ms.
+- **Look**: the sliders button at the right end of the header opens settings for the theme (Follow app / Light / Dark / One Dark / Dracula / Solarized Light), the font size (11–16) and the line height (1.2–1.7); changes apply at once and are remembered.
 - **Limits**: desktop only (the button and menu item are hidden over a remote connection), at most three sessions, and the process ends when the terminal or panel closes.
 
 ---
