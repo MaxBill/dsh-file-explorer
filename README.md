@@ -1,179 +1,108 @@
-# 文件管理器 · dsh-file-explorer
+<div align="center">
 
-**简体中文** | [English](README.en.md)
+<img src="icon.svg" width="96" alt="文件管理器图标">
 
-DeepSeek Harness 的**文件管理器**：左侧栏一个入口，主栏一整块面板 —— 三种视图、按类型预览（连 XLSX / DOCX 都能直接看）、面板内改文本、一键切工作区、把文件直接送进当前对话。
+<h1>文件管理器 · dsh-file-explorer</h1>
 
-> 多数文件插件停在「能看文件」。这个多做了一步：**看完文件就能接着干活** —— 右键把文件夹变成 DSH 工作区，或把文档丢进当前对话，中间不用开访达、不用复制路径。
+<p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
-![文件管理器面板](docs/panel.png)
+<p><b>DeepSeek Harness 的本地文件管理器</b><br>
+浏览 · 预览 · 编辑 · 整理 —— 并把文件直接交给 agent</p>
+
+<p>
+<a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=3b6cf6" alt="version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="license"></a>
+<a href="#六平台支持"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey?style=flat-square" alt="platform"></a>
+<a href="https://github.com/MaxBill/dsh-file-explorer"><img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1?style=flat-square" alt="dsh"></a>
+<img src="https://img.shields.io/badge/node-%E2%89%A5%2020-339933?style=flat-square" alt="node">
+</p>
+
+<p>
+<a href="#二安装与卸载">安装</a> ·
+<a href="#三特色功能">特色</a> ·
+<a href="#四全部功能列表">功能</a> ·
+<a href="#五可预览的文件类型">预览类型</a> ·
+<a href="#八常见问题faq">FAQ</a>
+</p>
+
+</div>
+
+<p align="center"><img src="docs/panel.png" width="880" alt="文件管理器：打开后是首页的图标视图"></p>
+
+<table>
+<tr>
+<td align="center" width="33%">🗂️<br><b>三种视图</b><br><sub>图标 · 列表 · 分类</sub></td>
+<td align="center" width="33%">👀<br><b>点开就预览</b><br><sub>图片 / PDF / Office / 音视频</sub></td>
+<td align="center">✏️<br><b>就地编辑</b><br><sub>外部改动会拦下</sub></td>
+</tr>
+<tr>
+<td align="center">🔍<br><b>找得到</b><br><sub>递归 + 内容搜索</sub></td>
+<td align="center">🤝<br><b>与 DSH 打通</b><br><sub>文件夹 → 工作区</sub></td>
+<td align="center">🖱️<br><b>拖拽即整理</b><br><sub>移动 / 导入 / 拖出</sub></td>
+</tr>
+</table>
+
+> 💡 多数文件插件停在「能看文件」。这个多走一步：看完文件，右键就能把它变成 DSH 工作区，或丢进当前对话 —— 中间不用开访达、不用复制路径。
+
+**30 秒装上**
+
+`dsh plugin --profile desktop add @maxbill/dsh-file-explorer`
+
+---
+## 目录
+
+[介绍](#一插件介绍) · [安装](#二安装与卸载) · [特色](#三特色功能) · [功能](#四全部功能列表) · [预览类型](#五可预览的文件类型) · [平台](#六平台支持) · [安全](#七安全边界) · [FAQ](#八常见问题faq) · [反馈](#九问题反馈) · [开发](#十附录开发与维护)
 
 ---
 
-## 和 DSH 打通的五个动作
+## 一、插件介绍
 
-### ① 添加为工作区 · 文件夹右键
+**它是什么**：一个装进 DeepSeek Harness 的文件管理器。装上后左侧栏多一个「文件管理器」入口，点开在主栏占一整块面板，浏览器里就能完成日常的文件浏览、预览、整理与传输。
 
-右键任意文件夹 → **添加为工作区** → 确认。左侧栏「工作区」立刻多一个入口，之后在这个目录开新会话，agent 的读写、终端、检索全落在它下面。
+**它解决什么**：DSH 里经常要「把某个目录给 agent 用」或「把某份文档发给 agent 看」。原本的动线是：开访达 → 找到文件 → 复制路径 → 回 DSH → 添加工作区 / 拖附件。这个插件把这几步缩短成面板里的右键和拖拽。
 
-省掉的是那条绕路：先回 DSH 找「添加工作区」，再从主目录一层层点到目标文件夹。
+**它的定位**：
 
-![文件夹右键：添加为工作区](docs/workspace-menu.png)
+- **本地优先**：读写的是宿主这台机器的磁盘，浏览根固定为当前用户主目录（`$HOME`），不是云盘、不是远端。
+- **只做文件管理**：不做终端、编辑器、Git 客户端；预览与编辑为了解决「看清楚 + 小改一下」，复杂编辑仍建议用专业工具。
+- **与 DSH 同构**：路径解析、鉴权、会话、工作区都复用 DSH 自己的能力（`ctx.connection`、`ctx.fs`、`ctx.workspaces`），不另建一套。
 
-### ② 添加到会话 · 文档右键
+**它不做什么**（免得装完再失望）：
 
-图片、文本、PDF、Word、Excel、PPT 右键 → **添加到会话**，面板切回当前对话，输入框里已经躺着那张附件卡片 —— 和把文件拖进输入框、点回形针的效果一样，但不用先离开文件管理器去找它。
+- **不出主目录**：浏览根固定为当前用户主目录 `$HOME`，`/etc`、`/tmp`、别人的家目录都看不到（越界直接 403）。想管别的目录，放进主目录或做符号链接。
+- **不做终端 / 代码编辑器 / Git 客户端**：预览是为了「看清楚」，编辑是为了「小改一下」；复杂改动请用专业工具。
+- **不接管系统文件关联**：双击仍按操作系统默认程序打开，插件不修改任何系统设置。
+- **Windows / Linux 分支已实现但未实机验收**（见[第六节](#六平台支持)）。
 
-接着直接问：「这份表格里哪几个月超预算？」「把这个 PDF 的结论列成三条。」
+**它长什么样**：左侧目录树区 + 右侧预览/详情区，中间是列表。三种视图（图标 / 列表 / 分类）、实时搜索、拖拽、右键菜单一应俱全。
 
-![文档右键：添加到会话](docs/session-menu.png)
-
-### ③ 引用到输入框 · 不占上下文
-
-同一张菜单里的 **引用到输入框** 只把 `@/绝对/路径` 插进输入框，内容不进上下文，agent 需要时自己去读。适合代码、日志、大文件，以及还会继续改的文件 —— 省 token，也不会因为超过附件大小而上不去。
-
-两条路的区别：**添加到会话**送内容，**引用到输入框**送位置。
-
-### ④ 拖进会话 · 拖任意条目
-
-选中文件（或一整个多选）→ 拖出列表，面板底部浮出「松手加入当前会话」。松手后文件作为附件落到输入框，文件夹作为 `@路径` 引用 —— 和右键「添加到会话」同一个落点，只是手不用离开鼠标。
-
-![拖着文件进会话](docs/drag-session.png)
-
-### ⑤ 一键切换工作区 · 工具栏左侧
-
-工具栏最左边就是当前目录所属的工作区（不在任何工作区时显示「工作区」）。点开是这台机器上的全部工作区，带路径尾部和当前项勾选，选一个面板直接跳过去；末尾还有「把当前文件夹添加为工作区」。
-
-省掉「回侧栏 → 找工作区 → 再从主目录点下去」这一段。数据读的是 `ctx.workspaces` 的实时快照。
-
-![工作区下拉](docs/workspace-switch.png)
+> 🧩 **和 DSH 自带的文件侧栏不冲突**：自带侧栏是「按工作区看代码」的树；这里是「按目录管文件」的面板 —— 能预览、能整理、能把文件夹变成工作区、把文档变成附件。两个可以同时开着用。
 
 ---
 
-## 面板里能做什么
+## 二、安装与卸载
 
-### 三种视图
+插件包名 **`@maxbill/dsh-file-explorer`**（npm 上 `dsh-file-explorer` 已被他人占用，因此走 scope）。三种装法任选其一。
 
-- **图标视图**（默认）：文件夹以图标网格铺开，一格 104px；名字最多两行，超出按宽度阈值截断并以 `…` 收尾（中日文字符按双倍宽度算），两行高度始终预留，所以每格图标和文字都对得齐；悬停显示完整文件名。
-- **列表视图**：一行给全 **名称 / 类型 / 大小 / 修改时间**，列分隔线可拖动改宽度，双击分隔线恢复默认。
-- **分类视图**：按类型（文件夹 / 文本 / 图片 / 文档 / 音频 / 视频 / 压缩包 / 其他）分组，顶部是彩色概览条，每组用对应强调色标出图标、计数与总大小，点标题折叠。
-
-切换用工具栏最右侧的图标（`⌘1` 图标、`⌘2` 列表，Windows 上是 `Ctrl`），选择会被记住。
-
-![图标视图](docs/icon-view.png)
-
-![分类视图](docs/grouped.png)
-
-### 预览与编辑
-
-右侧面板按扩展名分流，覆盖范围和 DSH 自己的文档预览对齐：
-
-| 类型 | 扩展名 | 渲染方式 |
-|:--|:--|:--|
-| 图片 | png / jpg / jpeg / gif / webp / bmp / ico / svg | `<img>` 直接引用 `/raw`，不转 base64 |
-| PDF | pdf | 浏览器自带阅读器，可翻页缩放，附「在新窗口打开」 |
-| Markdown | md / markdown | 轻量渲染：标题、粗斜体、行内代码、链接、列表、引用、代码块 |
-| 表格 | csv / tsv | 解析成表格（首行作表头，支持引号内逗号），最多 200 行 |
-| Excel | xlsx / xlsm | **宿主自己解析** zip+XML，不依赖第三方库；按工作表分页签，首行作表头，最多 500 行 × 60 列 |
-| Word | docx / docm | 同样宿主自解析：标题 / 正文 / 项目符号 / **表格** 按文档顺序还原，只取文字 |
-| HTML | html / htm | 沙箱 iframe，不执行脚本 |
-| 音频 / 视频 | mp3 / wav / m4a / flac / ogg / opus / aiff；mp4 / mov / webm / ogv | 原生播放器（DSH 自己不预览这两类） |
-| 文本 / 代码 | 其余文本类 | 等宽只读，≤ 512 KB |
-| 其他 | 二进制、Office 等 | 元信息 + 「用默认应用打开」 |
-
-文本 / Markdown / CSV 预览时点 **编辑**，直接在面板内改：`⌘S` 保存，脏标记提示未保存，保存前检查文件是否被外部改动并询问是否覆盖，保存按钮是主色按钮、左侧显示行数。二进制扩展名（zip / 图片 / 音视频等）不会给编辑入口，避免把无法往返的字节写回去。
-
-![面板内编辑](docs/editor.png)
-
-右侧面板还有 **详情** 模式：**名称 / 类型 / 大小 / 位置 / 创建时间 / 修改时间 / 权限**，文件夹额外给条目数。面板默认收起，点工具栏最右侧的预览图标展开。
-
-### 整理与传输
-
-- **新建**：文件夹 / 文件；**重命名**（`F2`，预选不含扩展名的部分）；**复制副本**；**剪切 / 复制 / 粘贴**（面板自己的剪贴板，跨目录可用）。
-- **多选**：`⌘` 点按增减，`⇧` 点按选一段；批量剪切 / 复制 / 删除按整个选区执行。
-- **撤销**：删除、重命名、移动、新建都能撤销（最近 20 步）。
-- **移到废纸篓**：先确认，再进系统废纸篓，可找回；所有写入都不覆盖已有项，同名自动改成 `名称 2` / `名称 副本`。
-- **下载 / 压缩 / 解压**：右键文件「下载」落到浏览器下载目录；「压缩为 ZIP」在它旁边生成同名压缩包；`.zip` → 「解压到此处」，会拒绝任何试图跳出目标目录的条目。ZIP 由宿主用 `zlib` 自己拼。
-- **上传**（仅远程访问时出现）：流式写入宿主磁盘（不进内存），带进度条，单文件上限 512 MB。本机浏览器里这一项是隐藏的 —— 文件就在同一块磁盘上，用访达或「新建 / 粘贴」更直接。
-- **Git 角标**：目录在 Git 仓库内时，已修改 / 未跟踪 / 已暂存 / 已删除 / 冲突的条目名后带彩色圆点，悬停看状态；只读 `git status --porcelain`，设 `GIT_OPTIONAL_LOCKS=0`，绝不碰索引。
-- **地址栏**：双击面包屑（或 `⌘L`）变成可编辑路径，支持绝对路径、相对路径、`~` 和 `..`，`Esc` 取消，越出主目录会被拒绝。
-- **筛选与排序**：按名称实时筛选；`名称 / 类型 / 大小 / 修改时间` 列头可点，文件夹恒在前。
-- **状态栏**：条目数、已选数量与总大小、剪贴板内容；右侧显示当前视图与排序方式。
-- **记忆**：隐藏文件开关、视图、分组样式、右侧面板模式、语言、动画效果、列宽、上次所在目录都记在浏览器里。
-
-### 外观与设置
-
-- **切换动画**：默认「滑动」，另有 **淡入**、**缩放**、**上浮**、**回弹**；原地刷新（改列宽、重命名后）只淡入。系统开了「减弱动态效果」时自动关闭。
-- **多语言**：中文 / English，**选项 → 语言** 切换（默认「自动」跟随系统）。
-- **选项窗口**：**更多 → 选项**，分显示 / 视图 / 分类视图 / 右侧面板 / 切换动画 / 语言几段，和工具栏图标同步，改哪边都一样。
-- **关于**：版本、作者、构建日期、许可，直接读 `package.json`，不会和版本号脱节。
-
----
-
-## 右键菜单一览
-
-| 位置 | 条目 |
-|:--|:--|
-| 文件 / 文件夹 | 预览（文件夹为「打开」）、显示详情、用默认应用打开、在访达中显示、重新命名…、复制副本、拷贝、剪切、复制路径、复制相对路径、复制名称、下载（仅文件）、压缩为 ZIP、解压到此处（仅 .zip）、移到废纸篓 |
-| 文件额外 | **添加到会话**（图片 / 文本 / PDF / Word / Excel / PPT）、**引用到输入框** |
-| 文件夹额外 | **添加为工作区** |
-| 空白处 | 新建文件夹…、新建文件…、粘贴、在访达中显示当前文件夹、刷新 |
-
----
-
-## 平台支持
-
-| 能力 | macOS | Windows | Linux |
-|:--|:--|:--|:--|
-| 浏览 / 预览（含 XLSX·DOCX）/ 编辑 / 上传 / 下载 / 压缩解压 | ✅ 已实测 | ⚠️ 未实测 | ⚠️ 未实测 |
-| 用默认应用打开 | ✅ `open` | ✅ `cmd /c start` | ✅ `xdg-open` |
-| 在文件管理器中显示 | ✅ `open -R` | ✅ `explorer /select,` | ✅ FileManager1（服务缺失时退回打开所在目录） |
-| 移到废纸篓 | ✅ `~/.Trash` | ✅ 系统回收站（PowerShell，失败退回 `~/.Trash`） | ✅ freedesktop 废纸篓（带 `.trashinfo`，可还原） |
-| 地址栏输入路径 | ✅ POSIX | ✅ 盘符 `C:\dir` 与 UNC `\\server\share` | ✅ POSIX |
-| 上传整个文件夹 | ✅ | ✅ | ✅ `webkitdirectory`：Chrome / Edge / Firefox 支持，Safari 不支持（退化为选择文件） |
-
-> ⚠️ **Windows 与 Linux 尚未在真机上完整验收。** 两个平台的分支按各自官方约定实现（Explorer 的 `/select,`、回收站的 `SendToRecycleBin`、freedesktop 的 `files`+`info` 目录结构），并在 `npm test` 里用「平台计划」用例模拟三套系统验证了命令与路径拼接，但没有实机点过一遍。遇到问题请到 [issues](https://github.com/MaxBill/dsh-file-explorer/issues) 附上系统版本、DSH 日志报错与复现步骤。
-
-### 远程访问时的差异
-
-通过 LAN 或隧道用浏览器访问时，**在宿主上执行且需要桌面会话**的动作会自动隐藏，底部状态栏显示「远程访问 · 本机操作已隐藏」：
-
-- 在访达 / 资源管理器中显示（含空白处菜单与预览面板底部的按钮）
-- 用默认应用打开
-- 移到废纸篓（连带工具栏「删除」与 `Delete` 快捷键）
-
-**上传**反过来只在远程出现 —— 它才是把本机文件送到宿主的通道，并带「从本机上传」提示。浏览、预览、编辑、下载、压缩解压、Git 角标、添加到会话、引用到输入框、添加为工作区都保留。
-
-判定方式：宿主返回 `/env`，请求的 Host 是回环地址即视为本机；浏览器与宿主操作系统不一致（常见于 SSH 端口转发）也按远程处理。
-
-## 安全边界
-
-所有路径先 `realpath()` 再校验，`..` 与符号链接都逃不出浏览根目录（当前用户主目录），越界返回 `403`。预览上限：文本 512 KB、图片 8 MB；单目录最多列出 2000 项（超出时页脚提示已截断）。
-
-宿主端 23 条路由都注册在 DSH 的 `connection` 服务上（`ctx.connection.fetch.register`），鉴权、Host / Origin 校验、浏览器登录态由宿主统一把关。
-
----
-
-## 安装
-
-插件包名是 **`@maxbill/dsh-file-explorer`**（npm 上 `dsh-file-explorer` 已被他人占用，所以走 scope）。三种装法任选：
-
-**① 从 GitHub（免 npm）**
+### ① 从 GitHub（免 npm）
 
 ```sh
 git clone https://github.com/MaxBill/dsh-file-explorer.git ~/.dsh/plugins/dsh-file-explorer
 dsh plugin --profile desktop add link:$HOME/.dsh/plugins/dsh-file-explorer
 ```
 
-**② 从 npm**（已发布：[npmjs.com/package/@maxbill/dsh-file-explorer](https://www.npmjs.com/package/@maxbill/dsh-file-explorer)）
+### ② 从 npm
+
+已发布：[https://www.npmjs.com/package/@maxbill/dsh-file-explorer](https://www.npmjs.com/package/@maxbill/dsh-file-explorer)
 
 ```sh
 dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 ```
 
-版本与 GitHub Release 的 tag 一致（当前 `1.0.1`）。国内网络若用 CNPM 镜像装依赖，把这条命令加上官方源亦可：`npm i @maxbill/dsh-file-explorer --registry=https://registry.npmjs.org/`。
+> 国内若把 registry 设成了 CNPM 镜像，装依赖时显式带官方源亦可：
+> `npm i @maxbill/dsh-file-explorer --registry=https://registry.npmjs.org/`
 
-**③ 手动写进 profile**
+### ③ 手动写进 profile
 
 ```jsonc
 // ~/.dsh/profiles/<profile>/package.json
@@ -183,70 +112,408 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 }
 ```
 
-然后在该 profile 目录 `pnpm install`，重启 DSH。装好后左侧栏出现「文件管理器」入口。
+然后在该 profile 目录执行 `pnpm install`，重启 DSH。
 
-> Loader 里的**条目 id 仍是 `dsh-file-explorer`**（`cordis.patch.yml` 的 `id:`），只是加载的模块名换成了 scoped 包名。
+### 安装后怎么确认
 
-## 卸载
+- 左侧栏出现「**文件管理器**」入口，点开是面板而不是空白标签页。
+- 面板底部的状态栏显示当前目录条目数；右侧工具栏能切换视图。
+- 浏览器里改了插件代码（`lib/client.js`）需要 **⌘R / Ctrl+R 重载页面** 才生效；宿主端（`lib/index.js`）改动要重启 DSH。
+- Loader 里的**条目 id 仍是 `dsh-file-explorer`**（`cordis.patch.yml` 的 `id:`），加载的模块名才是 scoped 包名。
 
-从 `dsh.profile.bundles` 与 `dependencies` 中删掉 `@maxbill/dsh-file-explorer`，再跑一次 `pnpm install`。
+### 升级
 
-## 开发
+重新执行一次安装命令（`dsh plugin --profile desktop add @maxbill/dsh-file-explorer`）或更新 dependency 后 `pnpm install`，再重启 DSH。版本号见 [npm](https://www.npmjs.com/package/@maxbill/dsh-file-explorer) 与 [Releases](https://github.com/MaxBill/dsh-file-explorer/releases)，两者 tag 一致。
+
+### 卸载
+
+从 `dsh.profile.bundles` 与 `dependencies` 中删掉 `@maxbill/dsh-file-explorer`，再跑一次 `pnpm install`，重启 DSH。插件不在磁盘上留下缓存或配置（界面偏好存在浏览器 localStorage，清站点数据即可）。
+
+### 装好后 60 秒上手
+
+1. **打开面板**：左侧栏点「文件管理器」，进到任意一个项目目录。
+2. **把目录交给 agent**：右键文件夹 → **添加为工作区**；之后在 DSH 里新建会话，agent 的读写、终端、检索都落在它下面。
+3. **把文件发给 agent**：右键一份文档 → **添加到会话**（内容进输入框）或 **引用到输入框**（只插 `@路径`，省 token）。
+4. **顺手看一眼**：选中文件按 `空格` 快速预览；右侧面板点「编辑」小改后 `⌘S` 保存。
+
+四个动作都试过，基本就摸清这个插件的用法了。
+
+---
+
+## 三、特色功能
+
+### 1. 与 DSH 打通：五个「接着干活」的动作
+
+- **添加为工作区** —— 文件夹右键：该目录立刻出现在 DSH 工作区列表，新会话的读写 / 终端 / 检索都落在它下面
+- **添加到会话** —— 文件右键（图片 / 文本 / PDF / Word / Excel / PPT）：文件作为**内容**进当前对话的输入框，等同拖入附件
+- **引用到输入框** —— 文件右键：只插入 `@/绝对/路径`，内容**不进上下文**，agent 需要时自己读 —— 省 token，也不受附件大小限制
+- **拖进会话** —— 选中后拖出列表：面板底部浮出「松手加入当前会话」，文件和文件夹分别以附件 / `@路径` 落地
+- **一键切工作区** —— 工具栏左侧：列出本机全部工作区与当前项，选一个面板直接跳过去；末尾可「把当前文件夹添加为工作区」
+
+![添加为工作区](docs/workspace-menu.png) ![添加到会话](docs/session-menu.png)
+
+*文件夹右键 → 添加为工作区 · 文档右键 → 添加到会话*
+
+![拖着文件进会话](docs/drag-session.png) ![工作区下拉](docs/workspace-switch.png)
+
+*拖着文件进会话 · 工具栏一键切工作区*
+
+### 2. 预览覆盖广，且不依赖第三方解析库
+
+- **XLSX / DOCX 由宿主自己解析**（zip + XML），不引第三方库，不联网、不做格式转换。
+- **Markdown**：标题、粗斜体、行内代码、链接、列表（含任务清单）、**表格（含列对齐）**、引用、代码块（带语言标签）、分割线、图片。
+- **JSON**：格式化源码视图 —— 行号栏、分支折叠（`[ … ]`）、缩进导轨、键 / 字符串 / 数字 / 布尔 / null 分色；工具栏「复制 / 展开全部 / 折叠全部」；解析失败退回源码并说明原因。
+- **图片 / PDF / HTML / 音视频**：图片直连 `/raw` 不转 base64；PDF 用浏览器阅读器；HTML 进沙箱 iframe 不执行脚本；音视频用原生播放器。
+- **空格快速预览（Quick Look）**：选中任意条目按空格，居中浮层直接看内容，再按空格 / `Esc` 关闭，点外部也关。
+
+![空格快速预览](docs/quick-look.png)
+
+*空格快速预览：选中文件按空格，浮层直接看内容；按 Esc 或点外部关闭*
+
+![Excel 预览](docs/preview-sheet.png)
+
+*右侧面板直接看 XLSX：按工作表分页签，首行作表头，不用装 Office*
+
+![面板内编辑](docs/editor.png)
+
+*面板内编辑*
+
+### 3. 搜索：当前目录 / 递归 / 内容
+
+- 搜索框右侧两个开关：**递归子目录**、**按内容搜索**（返回 `文件:行号` + 该行文本）。
+- 结果**沿用当前视图**：图标视图出磁贴、列表视图出带「类型 / 大小 / 修改时间」的行、分类视图按类型分组，不另做一套样式。
+- 命中关键词高亮；内容命中在磁贴上加行号角标、在行内加一行等宽片段；列表上方一行徽章显示数量 / 模式 / 是否截断与扫描耗时。
+- 预算：目录 4000 项、命中 200 条、4 秒、单文件 512 KB，自动跳过 `.git`、`node_modules` 等。
+
+![递归与内容搜索](docs/search.png)
+
+*内容搜索：命中行号 + 等宽片段 + 关键词高亮，结果沿用当前视图*
+
+### 4. 拖拽三向互通
+
+- **面板内拖到文件夹行** —— **移动**（拖到空白处 = 移到当前目录；禁止拖进自己的子目录）
+- **从系统拖文件进面板** —— **导入**到当前目录，带进度（本机也生效，不再只在远程出现）
+- **桌面端把文件行拖出窗口** —— 交给访达 / 资源管理器**保存原文件**（Chromium 的 `DownloadURL`；不支持时降级为路径文本）
+
+### 5. 实时刷新：外部改了也能看见
+
+- 每 **1.6 秒**比对一次廉价指纹（目录 mtime + 条目数、预览文件 mtime + 大小），页面隐藏时暂停。
+- 目录变了 → 列表自动刷新并保留选中项；预览中的文件变了 → 出现「**已变更 · 重新加载**」提示，不会覆盖你正在编辑的草稿。
+
+### 6. 面板内编辑 + 冲突保护
+
+- 文本 / Markdown / CSV / JSON 可点「编辑」直接改，`⌘S` 保存，脏标记提示未保存，保存按钮左侧显示行数。
+- 写入走 DSH 的 `ctx.fs`（原子写 + 版本守卫）：文件被外部改过时宿主返回 **409**，编辑器给「重新加载 / 覆盖保存」二选一，不静默覆盖。
+- 二进制扩展名（zip / 图片 / 音视频等）不给编辑入口，避免把无法往返的字节写回去。
+
+### 7. 零依赖、零构建
+
+- 宿主端是普通 ESM（`lib/index.js`），浏览器端是手写的 `window.__ModuleLoader__` 工厂模块（`lib/client.js`），**没有打包步骤**，改完重载页面即生效。
+- 运行时只需要 React（由 DSH 提供）；XLSX / DOCX / ZIP 的解析都在宿主用 Node 标准库完成。
+
+---
+
+## 四、全部功能列表
+
+> 浏览与导航 · 预览详情编辑 · 文件操作 · 搜索 · DSH 集成 · 外观设置 · 快捷键 · 右键菜单
+
+### 4.1 浏览与导航
+
+- **三种视图** —— 图标（104px 网格，名字最多两行、中文按双倍宽度截断）、列表（名称 / 类型 / 大小 / 修改时间，列宽可拖、双击恢复）、分类（按类型分组，彩色概览条 + 分组计数与总大小，可折叠）
+- **面包屑** —— 显示完整路径层级，可点击任意一级跳转
+- **地址栏** —— 双击面包屑或 `⌘L` 变成输入框，支持绝对路径、相对路径、`~`、`..`；`Esc` 取消；越出主目录被拒绝
+- **上一级 / 主目录 / 刷新** —— 工具栏三个按钮，`Backspace` 等价「上一级」
+- **排序** —— 名称 / 类型 / 大小 / 修改时间，文件夹恒在前；**筛选** 按名称实时筛当前目录
+- **隐藏文件** —— 一键显示 / 隐藏以点开头的条目
+- **状态栏** —— 条目数、已选数量与总大小、剪贴板内容；右侧显示当前视图与排序方式
+- **记忆** —— 隐藏文件开关、视图、分组样式、右侧面板模式、语言、动画、列宽、上次目录都存在浏览器里
+
+![图标视图](docs/icon-view.png) ![分类视图](docs/grouped.png)
+
+*图标视图 · 分类视图*
+
+### 4.2 预览、详情与编辑
+
+- **右侧面板** —— 按扩展名分流渲染（见[第五节](#五可预览的文件类型)），默认收起，工具栏最右按钮展开
+- **详情模式** —— 名称 / 类型 / 大小 / 位置 / 创建时间 / 修改时间 / 权限；文件夹额外给条目数
+- **Quick Look** —— 空格弹出居中浮层，复用自己的渲染器，不额外读盘两次
+- **面板内编辑** —— 文本 / Markdown / CSV / JSON；`⌘S` 保存；行数、脏标记；409 冲突二选一
+- **用默认应用打开** —— macOS `open` / Windows `start` / Linux `xdg-open`；远程访问时隐藏
+- **在访达中显示** —— macOS `open -R` / Windows `explorer /select,` / Linux FileManager1（服务缺失时退回打开所在目录）
+
+### 4.3 文件操作
+
+- **新建** —— 文件夹 / 文件（空文件），重名自动避让
+- **重命名** —— `F2`，预选不含扩展名的部分
+- **复制副本** —— 在同目录生成 `名称 副本`
+- **剪切 / 复制 / 粘贴** —— 面板自带剪贴板，跨目录可用（`⌘C` / `⌘X` / `⌘V`）
+- **多选** —— `⌘` 点按增减、`⇧` 点按选一段；批量操作按整个选区执行
+- **删除** —— 移到系统废纸篓，先确认，可找回（`Delete` 或 `⌘⌫`）
+- **撤销** —— 删除、重命名、移动、新建都能撤销（最近 20 步），`⌘Z` 或 **更多 → 撤销**
+- **下载** —— 文件落到浏览器下载目录
+- **压缩 / 解压** —— 「压缩为 ZIP」在同目录生成同名包；`.zip` 可「解压到此处」，拒绝跳出目标目录的条目；ZIP 由宿主 `zlib` 拼装
+- **上传** —— **仅远程访问时出现**，流式写入宿主磁盘（不进内存），带进度，单文件上限 512 MB
+- **拖拽** —— 移动 / 导入 / 拖出窗口（见特色功能 4）
+- **Git 角标** —— 仓库内显示已修改 / 未跟踪 / 已暂存 / 已删除 / 冲突彩色圆点，悬停看状态；只读 `git status --porcelain`，`GIT_OPTIONAL_LOCKS=0`，绝不碰索引
+- **实时刷新** —— 外部改动自动出现在列表；预览变更给出重新加载提示
+
+### 4.4 搜索
+
+- **当前目录筛选** —— 输入即筛，不请求宿主
+- **递归子目录** —— 扩到整棵子树，结果列表带 `名称 / 父目录 / 大小`
+- **内容搜索** —— 返回 `文件:行号` + 该行文本，行号角标 + 等宽片段 + 命中高亮
+- **结果复用视图** —— 图标 / 列表 / 分类三种视图直接渲染结果，点击选中、双击跳到所在目录并选中（内容命中直接打开预览）
+- **预算与提示** —— 数量徽章、截断标记、扫描项数与耗时；空态给出「换个关键词 / 打开递归」提示
+
+### 4.5 与 DSH 的集成
+
+- **添加为工作区** —— 文件夹右键，写入 DSH 工作区列表
+- **添加到会话** —— 图片 / 文本 / PDF / Word / Excel / PPT 右键，作为附件进输入框
+- **引用到输入框** —— 只插入 `@路径`，不占上下文
+- **拖进会话** —— 选中拖出列表，落点为附件或 `@路径`
+- **工作区切换** —— 工具栏左侧下拉，读 `ctx.workspaces` 实时快照
+
+### 4.6 外观与设置
+
+- **切换动画** —— 滑动（默认）/ 淡入 / 缩放 / 上浮 / 回弹；原地刷新只淡入；系统「减弱动态效果」时自动关闭
+- **多语言** —— 中文 / English，默认「自动」跟随系统
+- **选项窗口** —— **更多 → 选项**，分显示 / 视图 / 分类视图 / 右侧面板 / 切换动画 / 语言，与工具栏同步
+- **关于** —— 版本、作者、构建日期、仓库，直接读 `package.json`
+
+### 4.7 键盘快捷键
+
+> 以下快捷键在**文件列表获得焦点时**生效；输入框内、编辑器内不触发（`⌘S` 例外，只在编辑器里生效）。
+
+| 操作 | macOS | Windows |
+|:--|:--|:--|
+| 切换视图 | `⌘1` / `⌘2` / `⌘3` | `Ctrl+1` / `2` / `3` |
+| 编辑地址栏 | `⌘L` | `Ctrl+L` |
+| 上下移动选择 | `↑` / `↓` | `↑` / `↓` |
+| 打开 / 预览 | `Enter` | `Enter` |
+| 快速预览 | `空格` | `空格` |
+| 上一级 | `Backspace` | `Backspace` |
+| 全选 / 取消 / 反选 | `⌘A` / `⌘⇧A` / `⌘⌥A` | `Ctrl+A` / `Ctrl+Shift+A` / `Ctrl+Alt+A` |
+| 拷贝 / 剪切 / 粘贴 | `⌘C` / `⌘X` / `⌘V` | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` |
+| 移到废纸篓 | `Delete`（或 `⌘⌫`） | `Delete` |
+| 重命名 | `F2` | `F2` |
+| 撤销 | `⌘Z` | `Ctrl+Z` |
+| 保存（编辑器） | `⌘S` | `Ctrl+S` |
+| 关闭 / 清空选择 | `Esc` | `Esc` |
+
+### 4.8 右键菜单
+
+| 位置 | 条目 |
+|:--|:--|
+| 文件 / 文件夹 | 预览（文件夹为「打开」）、显示详情、用默认应用打开、在访达中显示、重新命名…、复制副本、拷贝、剪切、复制路径、复制相对路径、复制名称、下载（仅文件）、压缩为 ZIP、解压到此处（仅 `.zip`）、移到废纸篓 |
+| 文件额外 | **添加到会话**（图片 / 文本 / PDF / Word / Excel / PPT）、**引用到输入框** |
+| 文件夹额外 | **添加为工作区** |
+| 空白处 | 新建文件夹…、新建文件…、粘贴、在访达中显示当前文件夹、刷新 |
+
+---
+
+## 五、可预览的文件类型
+
+| 类型 | 扩展名 | 渲染方式 | 上限 |
+|:--|:--|:--|:--|
+| 图片 | `png` `jpg` `jpeg` `gif` `webp` `bmp` `ico` `svg` | `<img>` 直连 `/raw`，不转 base64 | 8 MB |
+| PDF | `pdf` | 浏览器自带阅读器，可翻页缩放，附「在新窗口打开」 | 浏览器决定 |
+| Markdown | `md` `markdown` | 标题 / 粗斜体 / 行内代码 / 链接 / 列表（含任务清单）/ 表格（含列对齐）/ 引用 / 代码块（语言标签）/ 分割线 / 图片 | 512 KB |
+| JSON | `json` | 格式化源码视图：行号、折叠、缩进导轨、语法分色；复制 / 展开全部 / 折叠全部；失败退回源码 | 512 KB |
+| 表格 | `csv` `tsv` | 首行表头，支持引号内逗号 | 200 行 |
+| Excel | `xlsx` `xlsm` | 宿主解析 zip+XML，按工作表分页签，首行表头 | 500 行（列按工作表实际列数） |
+| Word | `docx` `docm` | 宿主解析：标题 / 正文 / 项目符号 / 表格按文档顺序还原，只取文字 | 4000 个块；表格 200 行 × 40 列 |
+| HTML | `html` `htm` | 沙箱 iframe，不执行脚本 | 512 KB |
+| 音频 | `mp3` `wav` `m4a` `flac` `ogg` `opus` `aiff` | 原生播放器 | 浏览器决定 |
+| 视频 | `mp4` `mov` `webm` `ogv` | 原生播放器 | 浏览器决定 |
+| 文本 / 代码 | 其余文本类 | 等宽只读 | 512 KB |
+| 其他 | 二进制、未支持格式 | 元信息 + 「用默认应用打开」 | — |
+
+**可编辑**：文本 / Markdown / CSV / JSON（`.txt` `.md` `.csv` `.json` 等文本扩展名）。
+**不可编辑**：zip、图片、音视频、XLSX、DOCX 等无法完整往返的格式 —— 按钮不出现，避免损坏文件。
+
+---
+
+## 六、平台支持
+
+| 能力 | macOS | Windows | Linux |
+|:--|:--:|:--:|:--:|
+| 浏览 / 预览 / 编辑 / 上传 / 下载 / 压缩解压 | ✅ 已实测 | ⚠️ 未实机验收 | ⚠️ 未实机验收 |
+| 用默认应用打开 | ✅ `open` | ✅ `cmd /c start` | ✅ `xdg-open` |
+| 在文件管理器中显示 | ✅ `open -R` | ✅ `explorer /select,` | ✅ FileManager1（服务缺失退回打开目录） |
+| 移到废纸篓 | ✅ `~/.Trash` | ✅ 系统回收站（PowerShell，失败退回 `~/.Trash`） | ✅ freedesktop（`.trashinfo`，可还原） |
+| 地址栏路径 | ✅ POSIX | ✅ 盘符与 UNC | ✅ POSIX |
+| 上传整个文件夹 | ✅ | ✅ | ✅ `webkitdirectory`（Chrome / Edge / Firefox；Safari 退化为选文件） |
+
+> ⚠️ **Windows 与 Linux 尚未实机完整验收**。两条分支按各自官方约定实现（Explorer 的 `/select,`、回收站的 `SendToRecycleBin`、freedesktop 的 `files`+`info` 目录结构），并在 `npm test` 里用「平台计划」用例模拟验证命令与路径拼接，但没有在真机点过一遍。
+
+**环境要求**：DSH 桌面版（Web 界面）；Python 不需要，Node ≥ 20（随 DSH 运行时提供）；浏览器需支持现代 ES 与 CSS 变量（Chrome / Edge / Safari 近两年版本均可）。
+
+**验证环境**：DSH 桌面版 **0.2.2-rc.5** · macOS · Chrome / Safari。
+
+### 远程访问时的差异
+
+通过 LAN 或隧道用浏览器访问时，**在宿主上执行且需要桌面会话**的动作会自动隐藏，状态栏显示「远程访问 · 本机操作已隐藏」：
+
+- 在访达 / 资源管理器中显示（含空白处菜单与预览面板底部按钮）
+- 用默认应用打开
+- 移到废纸篓（连带工具栏「删除」与 `Delete` 快捷键）
+
+**上传**反过来只在远程出现 —— 它才是把本机文件送到宿主的通道。浏览、预览、编辑、下载、压缩解压、Git 角标、添加到会话、引用到输入框、添加为工作区都保留。
+
+判定方式：宿主 `/env` 返回请求来源，Host 为回环地址即视为本机；浏览器与宿主系统不一致（常见于 SSH 端口转发）也按远程处理。
+
+---
+
+## 七、安全边界
+
+**路径**
+
+- 所有路径先 `realpath()` 再校验，`..` 与符号链接都逃不出浏览根目录（当前用户主目录），越界返回 `403`。
+- 重命名、新建只用单段名字（`basename` 校验），不允许带分隔符。
+
+**鉴权**
+
+- 宿主端 **25 条路由**全部注册在 DSH 的 `connection` 服务上（`ctx.connection.fetch.register`），鉴权、Host / Origin 校验、浏览器登录态由宿主统一把关，插件不自己实现认证。
+
+**写入**
+
+- 优先走 DSH 的 `ctx.fs`（原子写 + 版本守卫）。面板是文件管理器，写入是用户的显式操作，因此调用时显式声明 `danger-full-access` 策略、不受工作区沙箱限制。
+- 文件在打开后被外部改过时返回 **409**，编辑器给「重新加载 / 覆盖保存」而不是静默覆盖。
+- `ctx.fs` 不可用或仍拒绝时退回普通 `node:fs` 写入，保证「能读到的文件就一定能保存」。
+
+**传输与解压**
+
+- ZIP 解压会拒绝任何试图跳出目标目录的条目（`..`、绝对路径、符号链接穿越）。
+- 上传流式落盘（不整块进内存），单文件上限 **512 MB**；下载只读。
+
+**预览与列表限额**
+
+| 项 | 上限 |
+|:--|:--|
+| 列表条目 | 单目录 2000 项（超出页脚提示） |
+| 文本预览 / 内容搜索单文件 | 512 KB |
+| 图片预览 | 8 MB |
+| Excel / Word / CSV | 500 行 / 4000 块（表格 200 行） / 200 行 |
+| 搜索 | 4000 个目录项、200 条命中、4 秒 |
+| 上传 | 512 MB |
+
+**Git**
+
+- 只读 `git status --porcelain`，设 `GIT_OPTIONAL_LOCKS=0`，绝不写索引、不改工作区。
+
+**数据去向**
+
+- 插件不联网、不上传、不调用外部 API；所有解析（XLSX / DOCX / ZIP）都在宿主进程内用 Node 标准库完成。
+- 界面偏好只写浏览器 localStorage，不落盘到用户目录。
+
+---
+
+## 八、常见问题（FAQ）
+
+### 打开面板是空白 / 一直转圈？
+
+多半是宿主端没起来或版本不一致。先 `⌘R` 重载页面；还不行就看 DSH 宿主日志里有没有 `/api/file-explorer` 的报错，并确认插件版本与 DSH 版本匹配（面板 **更多 → 关于** 可看版本）。
+
+### 为什么看不到 `/etc`、`/tmp` 或别的用户目录？
+
+浏览根固定为当前用户主目录（`$HOME`），这是刻意设计的边界：任何路径都会先 `realpath` 再校验，越界返回 403。需要在别处工作时，把目录放进主目录，或建一个符号链接指向它。
+
+### 改了插件代码，界面没变化？
+
+客户端（`lib/client.js`）改动：`⌘R` 重载页面即可。宿主端（`lib/index.js`）改动：必须重启 DSH 进程。
+
+### 远程访问时，「用默认应用打开 / 在访达中显示 / 删除」不见了？
+
+这三个动作要在宿主的桌面上执行，浏览器不在本机时会自动隐藏，状态栏会显示「远程访问 · 本机操作已隐藏」。反过来，**上传**只在这种场景出现（把本机文件送到宿主）。
+
+### 某个文件点开预览是「元信息」，或者提示太大？
+
+先看[第五节](#五可预览的文件类型)的支持列表：二进制与未支持的 Office 格式只给元信息 + 「用默认应用打开」。文本超过 512 KB、图片超过 8 MB 会截断或只给提示；Excel 最多 500 行、CSV 200 行。
+
+### 删掉的文件去哪了？还能找回吗？
+
+进的是**系统废纸篓**（macOS `~/.Trash`、Windows 回收站、Linux freedesktop 废纸篓），可以从系统里还原；面板内也可以直接 `⌘Z` 撤销这一步删除。
+
+### 为什么本机访问时看不到「上传」按钮？
+
+文件就在同一块磁盘上，用「新建 / 粘贴」或直接拖拽更直接；「上传」是给远程场景准备的通道，所以只在那时出现。
+
+---
+
+## 九、问题反馈
+
+- 仓库：[https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
+- 问题反馈：[https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues)
+
+提交 issue 时请附上：
+
+1. **系统**（macOS / Windows / Linux 及版本）与浏览器版本；
+2. **插件版本**（面板 **更多 → 关于** 里可看）与 DSH 版本；
+3. **复现步骤**（哪一步、点了什么、期望什么、实际什么）；
+4. **报错信息**：宿主日志或浏览器控制台（F12 → Console）里的红色报错；
+5. **截图**（能说明问题的那一帧最好）。
+
+已知限制：Windows / Linux 未实机验收（见[第六节](#六平台支持)）；DSH 自带的「文件变更」与「检查点」功能不在此插件内。常见疑问先看[第八节 FAQ](#八常见问题faq)。
+
+> ⭐ **如果这个插件帮你省了几步**，欢迎到 [GitHub](https://github.com/MaxBill/dsh-file-explorer) 点个星；用起来别扭的地方也欢迎直接开 issue。
+
+---
+
+## 十、附录：开发与维护
+
+### 开发
 
 ```sh
-npm test        # host 端 HTTP 接口测试，在 $HOME 下的临时目录里做，结束后清理
+npm test        # 宿主端 HTTP 接口测试，在 $HOME 下的临时目录里做，结束后清理
 ```
 
-没有构建步骤：`lib/index.js` 是普通 ESM，`lib/client.js` 是手写的 `window.__ModuleLoader__` 工厂模块。
-
-**发布到 npm**（维护者）
-
-本机默认 registry 常被设成 **CNPM 镜像**（`registry.npmmirror.com`）——镜像只做加速、**不能注册、不能登录、也不能发布**，在那里 `npm login` 会直接提示 "Public registration is not allowed"。官方源需要单独登录：
-
-```sh
-npm login --registry=https://registry.npmjs.org/   # 账号需拥有 @maxbill scope（没有就先去 npmjs.com 建组织）
-npm publish                                        # publishConfig.registry 已指向官方源，无需额外参数
-npm view @maxbill/dsh-file-explorer version --registry=https://registry.npmjs.org/
-```
-
-`package.json` 里的 `publishConfig` 同时声明了 `access: "public"`（scoped 包默认私有）和 `registry`（指向官方源），所以镜像配置不会被误用；登录令牌写在 `~/.npmrc` 里按源隔离，不会影响平时用镜像装包。开了两步验证的账号发布时按提示带 `--otp=123456`。
-
-发布前确认 `package.json` 的 `version` 与 GitHub Release 的 tag 一致。
+没有构建步骤：`lib/index.js` 是普通 ESM，`lib/client.js` 是手写的 `window.__ModuleLoader__` 工厂模块；改客户端代码后 ⌘R 重载页面即可。
 
 | 文件 | 作用 |
 |:--|:--|
-| `lib/index.js` | Host 端：把 `/api/file-explorer` 的 23 条路由注册到 DSH `connection` 服务，路径统一 `realpath` 收敛在 `$HOME` |
+| `lib/index.js` | Host 端：把 `/api/file-explorer` 的 25 条路由注册到 DSH `connection` 服务，路径统一 `realpath` 收敛在 `$HOME` |
 | `lib/client.js` | 浏览器端：注册左侧栏图标与 `main` 面板，零依赖（只要 `react`） |
 | `cordis.patch.yml` | Bundle patch，把 Loader 条目 `dsh-file-explorer` 插入 |
 | `assets/icons/` | 12 个可直接取用的双色 SVG（`node scripts/export-icons.mjs` 从 `SHAPES` 导出） |
+| `test/host-api.test.mjs` | 宿主接口测试（含三平台命令计划） |
 
-## 分支模型
+### 发布到 npm（维护者）
 
-- `main`：稳定分支，只通过 PR 从 `develop` 合并进来，已开启分支保护（管理员同样受限，禁止强推与删除）。
-- `develop`：日常开发都在这里，跑完测试再合。
+本机 registry 常被设成 **CNPM 镜像**（`registry.npmmirror.com`）——镜像只做加速，**不能注册、不能登录、不能发布**。官方源需要单独登录：
+
+```sh
+npm login --registry=https://registry.npmjs.org/   # 账号需拥有 @maxbill scope
+npm publish                                        # publishConfig.registry 已指向官方源
+npm view @maxbill/dsh-file-explorer version --registry=https://registry.npmjs.org/
+```
+
+`publishConfig` 同时声明 `access: "public"` 与官方 `registry`，镜像配置不会被误用；发布前确认 `version` 与 GitHub Release 的 tag 一致。
+
+### 分支模型
+
+- `main`：稳定分支，只通过 PR 从 `develop` 合并（已开分支保护，禁止强推与删除）。
+- `develop`：日常开发，跑完测试再合。
 
 ```sh
 git switch develop
 # ...改代码、提交、跑测试...
 git push origin develop
 gh pr create --base main --head develop
-```
 
-合并用 rebase 保持线性历史，合并后把 develop 对齐到 main：
-
-```sh
+# 合并后对齐
 git switch develop && git fetch origin && git reset --hard origin/main
 ```
 
-## 开发者
+### 开发者与许可
 
 | 项目 | 信息 |
 |:--|:--|
 | 开发者 | **MaxBill** |
-| 开发者首页 | <https://github.com/MaxBill> |
-| 项目仓库 | <https://github.com/MaxBill/dsh-file-explorer> |
-| 问题反馈 | <https://github.com/MaxBill/dsh-file-explorer/issues> |
+| 开发者首页 | [https://github.com/MaxBill](https://github.com/MaxBill) |
+| 项目仓库 | [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer) |
+| 问题反馈 | [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues) |
+| 许可 | [Apache License 2.0](LICENSE) © 2026 MaxBill |
 
-## 许可
+---
 
-[Apache License 2.0](LICENSE) © 2026 MaxBill
+<sub>Apache-2.0 © 2026 MaxBill · <a href="https://github.com/MaxBill/dsh-file-explorer">GitHub</a> · <a href="https://github.com/MaxBill/dsh-file-explorer/issues">Issues</a></sub>
