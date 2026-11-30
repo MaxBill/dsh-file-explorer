@@ -29,18 +29,12 @@
 
 <p align="center"><img src="docs/panel.png" width="880" alt="文件管理器：打开后是首页的图标视图"></p>
 
-<table>
-<tr>
-<td align="center" width="33%">🗂️<br><b>三种视图</b><br><sub>图标 · 列表 · 分类</sub></td>
-<td align="center" width="33%">👀<br><b>点开就预览</b><br><sub>图片 / PDF / Office / 音视频</sub></td>
-<td align="center">✏️<br><b>就地编辑</b><br><sub>外部改动会拦下</sub></td>
-</tr>
-<tr>
-<td align="center">🔍<br><b>找得到</b><br><sub>递归 + 内容搜索</sub></td>
-<td align="center">🤝<br><b>与 DSH 打通</b><br><sub>文件夹 → 工作区</sub></td>
-<td align="center">🖱️<br><b>拖拽即整理</b><br><sub>移动 / 导入 / 拖出</sub></td>
-</tr>
-</table>
+- 🗂️ **三种视图** —— 图标 / 列表 / 分类，列宽、排序、隐藏文件都记得住
+- 👀 **点开就预览** —— 图片 / PDF / Office / 音视频，空格快速预览
+- ✏️ **就地编辑** —— 文本 / Markdown / CSV / JSON，外部改动会拦下
+- 🔍 **找得到** —— 当前目录筛选、递归子目录、按内容搜索
+- 🤝 **与 DSH 打通** —— 文件夹一键变工作区，文档一键进会话
+- 🖱️ **拖拽即整理** —— 拖到文件夹移动、从系统拖入导入、拖出窗口保存
 
 > 💡 多数文件插件停在「能看文件」。这个多走一步：看完文件，右键就能把它变成 DSH 工作区，或丢进当前对话 —— 中间不用开访达、不用复制路径。
 
@@ -284,21 +278,14 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 > 以下快捷键在**文件列表获得焦点时**生效；输入框内、编辑器内不触发（`⌘S` 例外，只在编辑器里生效）。
 
-| 操作 | macOS | Windows |
-|:--|:--|:--|
-| 切换视图 | `⌘1` / `⌘2` / `⌘3` | `Ctrl+1` / `2` / `3` |
-| 编辑地址栏 | `⌘L` | `Ctrl+L` |
-| 上下移动选择 | `↑` / `↓` | `↑` / `↓` |
-| 打开 / 预览 | `Enter` | `Enter` |
-| 快速预览 | `空格` | `空格` |
-| 上一级 | `Backspace` | `Backspace` |
-| 全选 / 取消 / 反选 | `⌘A` / `⌘⇧A` / `⌘⌥A` | `Ctrl+A` / `Ctrl+Shift+A` / `Ctrl+Alt+A` |
-| 拷贝 / 剪切 / 粘贴 | `⌘C` / `⌘X` / `⌘V` | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` |
-| 移到废纸篓 | `Delete`（或 `⌘⌫`） | `Delete` |
-| 重命名 | `F2` | `F2` |
-| 撤销 | `⌘Z` | `Ctrl+Z` |
-| 保存（编辑器） | `⌘S` | `Ctrl+S` |
-| 关闭 / 清空选择 | `Esc` | `Esc` |
+- **视图** —— `⌘1` / `⌘2` / `⌘3`（Windows 用 `Ctrl+1` / `2` / `3`）
+- **地址栏** —— `⌘L`
+- **移动与打开** —— `↑` / `↓` 移动选择，`Enter` 打开或预览，`空格` 快速预览，`Backspace` 上一级
+- **选择** —— `⌘A` 全选，`⌘⇧A` 全部取消，`⌘⌥A` 反选
+- **剪贴板** —— `⌘C` / `⌘X` / `⌘V`
+- **文件** —— `F2` 重命名，`Delete`（或 `⌘⌫`）移到废纸篓
+- **撤销与保存** —— `⌘Z` 撤销上一步，`⌘S` 编辑器内保存
+- **退出** —— `Esc` 关闭浮层 / 菜单 / 清空选择
 
 ### 4.8 右键菜单
 
@@ -388,14 +375,12 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 **预览与列表限额**
 
-| 项 | 上限 |
-|:--|:--|
-| 列表条目 | 单目录 2000 项（超出页脚提示） |
-| 文本预览 / 内容搜索单文件 | 512 KB |
-| 图片预览 | 8 MB |
-| Excel / Word / CSV | 500 行 / 4000 块（表格 200 行） / 200 行 |
-| 搜索 | 4000 个目录项、200 条命中、4 秒 |
-| 上传 | 512 MB |
+- **列表条目** —— 单目录 2000 项，超出时页脚提示
+- **文本预览 / 内容搜索单文件** —— 512 KB
+- **图片预览** —— 8 MB
+- **Excel / Word / CSV** —— 500 行 / 4000 块（表格 200 行）/ 200 行
+- **搜索** —— 4000 个目录项、200 条命中、4 秒
+- **上传** —— 512 MB
 
 **Git**
 
@@ -506,13 +491,10 @@ git switch develop && git fetch origin && git reset --hard origin/main
 
 ### 开发者与许可
 
-| 项目 | 信息 |
-|:--|:--|
-| 开发者 | **MaxBill** |
-| 开发者首页 | [https://github.com/MaxBill](https://github.com/MaxBill) |
-| 项目仓库 | [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer) |
-| 问题反馈 | [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues) |
-| 许可 | [Apache License 2.0](LICENSE) © 2026 MaxBill |
+- **作者** —— **MaxBill**（[GitHub](https://github.com/MaxBill)）
+- **仓库** —— [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
+- **问题反馈** —— [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues)
+- **许可** —— [Apache License 2.0](LICENSE) © 2026 MaxBill
 
 ---
 

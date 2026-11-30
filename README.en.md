@@ -29,18 +29,12 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 <p align="center"><img src="docs/panel.png" width="880" alt="File Explorer: the icon view you see right after opening it"></p>
 
-<table>
-<tr>
-<td align="center" width="33%">🗂️<br><b>Three views</b><br><sub>icons · list · grouped</sub></td>
-<td align="center" width="33%">👀<br><b>Click to preview</b><br><sub>images / PDF / Office / media</sub></td>
-<td align="center">✏️<br><b>Edit in place</b><br><sub>conflicts are caught</sub></td>
-</tr>
-<tr>
-<td align="center">🔍<br><b>Find anything</b><br><sub>recursive + content search</sub></td>
-<td align="center">🤝<br><b>Wired into DSH</b><br><sub>folder → workspace</sub></td>
-<td align="center">🖱️<br><b>Drag to organise</b><br><sub>move / import / drag out</sub></td>
-</tr>
-</table>
+- 🗂️ **Three views** — icons / list / grouped, with column widths, sorting and the hidden-file toggle remembered
+- 👀 **Click to preview** — images / PDF / Office / audio and video, plus Quick Look on Space
+- ✏️ **Edit in place** — text / Markdown / CSV / JSON; changes made outside the panel are caught
+- 🔍 **Find anything** — filter the current directory, search subdirectories, or search file contents
+- 🤝 **Wired into DSH** — turn a folder into a workspace or a document into a message in one click
+- 🖱️ **Drag to organise** — drag onto a folder to move, drag in from the OS to import, drag out to save
 
 > 💡 Most file plugins stop at “you can look at files”. This one goes one step further: once you have found the file, right-click turns it into a DSH workspace or drops it into the current conversation — no Finder detour, no copying paths.
 
@@ -285,21 +279,14 @@ Do those four things once and you know the whole plugin.
 
 > These work while the **file list has focus**; they do not fire inside inputs or the editor (`⌘S` being the exception — it only works in the editor).
 
-| Action | macOS | Windows |
-|:--|:--|:--|
-| Switch view | `⌘1` / `⌘2` / `⌘3` | `Ctrl+1` / `2` / `3` |
-| Edit address bar | `⌘L` | `Ctrl+L` |
-| Move selection | `↑` / `↓` | `↑` / `↓` |
-| Open / preview | `Enter` | `Enter` |
-| Quick Look | `Space` | `Space` |
-| Go up one level | `Backspace` | `Backspace` |
-| Select all / none / invert | `⌘A` / `⌘⇧A` / `⌘⌥A` | `Ctrl+A` / `Ctrl+Shift+A` / `Ctrl+Alt+A` |
-| Copy / cut / paste | `⌘C` / `⌘X` / `⌘V` | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` |
-| Move to trash | `Delete` (or `⌘⌫`) | `Delete` |
-| Rename | `F2` | `F2` |
-| Undo | `⌘Z` | `Ctrl+Z` |
-| Save (editor) | `⌘S` | `Ctrl+S` |
-| Close / clear selection | `Esc` | `Esc` |
+- **Views** — `⌘1` / `⌘2` / `⌘3` (Windows: `Ctrl+1` / `2` / `3`)
+- **Address bar** — `⌘L`
+- **Move and open** — `↑` / `↓` to move the selection, `Enter` to open or preview, `Space` for Quick Look, `Backspace` to go up
+- **Selection** — `⌘A` all, `⌘⇧A` none, `⌘⌥A` invert
+- **Clipboard** — `⌘C` / `⌘X` / `⌘V`
+- **Files** — `F2` renames, `Delete` (or `⌘⌫`) moves to the trash
+- **Undo and save** — `⌘Z` undoes the last step, `⌘S` saves in the editor
+- **Dismiss** — `Esc` closes an overlay, a menu, or clears the selection
 
 ### 4.8 Context menu
 
@@ -389,14 +376,12 @@ The decision is made from the request's origin: a loopback Host counts as local;
 
 **Preview and listing limits**
 
-| Item | Limit |
-|:--|:--|
-| Directory entries | 2000 per directory (the footer says when it is capped) |
-| Text preview / content search per file | 512 KB |
-| Image preview | 8 MB |
-| Excel / Word / CSV | 500 rows / 4000 blocks (tables 200 rows) / 200 rows |
-| Search | 4000 entries, 200 hits, 4 seconds |
-| Upload | 512 MB |
+- **Directory entries** — 2000 per directory; the footer says when it is capped
+- **Text preview / content search per file** — 512 KB
+- **Image preview** — 8 MB
+- **Excel / Word / CSV** — 500 rows / 4000 blocks (tables 200 rows) / 200 rows
+- **Search** — 4000 entries, 200 hits, 4 seconds
+- **Upload** — 512 MB
 
 **Git**
 
@@ -507,13 +492,10 @@ git switch develop && git fetch origin && git reset --hard origin/main
 
 ### Author and licence
 
-| Item | Value |
-|:--|:--|
-| Author | **MaxBill** |
-| Author page | [https://github.com/MaxBill](https://github.com/MaxBill) |
-| Repository | [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer) |
-| Issues | [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues) |
-| Licence | [Apache License 2.0](LICENSE) © 2026 MaxBill |
+- **Author** — **MaxBill** ([GitHub](https://github.com/MaxBill))
+- **Repository** — [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
+- **Issues** — [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues)
+- **Licence** — [Apache License 2.0](LICENSE) © 2026 MaxBill
 
 ---
 
