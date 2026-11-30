@@ -210,6 +210,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 - 宿主端是普通 ESM（`lib/index.js`），浏览器端是手写的 `window.__ModuleLoader__` 工厂模块（`lib/client.js`），**没有打包步骤**，改完重载页面即生效。
 - 前端唯一的第三方依赖是终端渲染器 **@xterm/xterm**：宿主按需从 `node_modules` 交给页面，不打进 client 模块。
+- 终端另外可选装 **node-pty**（`optionalDependencies`，带 macOS / Windows 预编译，无需编译）：装上就用它开真 PTY；没装或加载失败时回退到 `python3` 中继，再不行退到管道。
 - XLSX / DOCX / ZIP 的解析都在宿主用 Node 标准库完成；终端用宿主自带的 `/usr/bin/python3` 建 PTY，不需要编译原生模块。
 
 ---
@@ -307,7 +308,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 - **入口**：工具栏「排序」之后的「终端」按钮；文件夹右键「在终端打开」，直接在该目录起一个 shell。
 - **位置**：停在文件区与状态栏之间，拖动顶部把手可调高度，**最高不超过窗口一半**，高度记在浏览器里。
-- **能力**：真 PTY（macOS / Linux 用 `python3` 的 `pty.fork` 建立），支持彩色输出与 `vim` / `top` 这类全屏程序；输出按 120 ms 轮询拉取，输入按 12 ms 合并发送。
+- **能力**：真 PTY —— 优先用 `node-pty`（macOS / Linux / Windows 的 ConPTY），没装时用 `python3` 的 `pty.fork` 中继，都可跑彩色输出与 `vim` / `top` 这类全屏程序，拖动高度会同步窗口大小；输出按 120 ms 轮询拉取，输入按 12 ms 合并发送。
 - **外观**：字号 13、行高 1.5，配色跟随界面深浅自动切换，不提供额外设置。
 - **会话**：点 × 关闭终端才结束 shell；切到会话再切回来会接回同一个 shell，屏幕内容保留；半小时无人查看的终端自动回收。
 - **限制**：仅桌面端可用（远程访问时按钮与菜单项隐藏）；同时最多保留 3 个会话。
@@ -346,7 +347,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 | 移到废纸篓 | ✅ `~/.Trash` | ✅ 系统回收站（PowerShell，失败退回 `~/.Trash`） | ✅ freedesktop（`.trashinfo`，可还原） |
 | 地址栏路径 | ✅ POSIX | ✅ 盘符与 UNC | ✅ POSIX |
 | 上传整个文件夹 | ✅ | ✅ | ✅ `webkitdirectory`（Chrome / Edge / Firefox；Safari 退化为选文件） |
-| 终端 | ✅ 真 PTY | ⚠️ 无 PTY（管道，仅基本命令） | ⚠️ 未实机验收 |
+| 终端 | ✅ 真 PTY（node-pty / python3） | ✅ ConPTY（装 node-pty 后；否则管道） | ✅ 真 PTY（node-pty / python3） |
 
 > ⚠️ **Windows 与 Linux 尚未实机完整验收**。两条分支按各自官方约定实现（Explorer 的 `/select,`、回收站的 `SendToRecycleBin`、freedesktop 的 `files`+`info` 目录结构），并在 `npm test` 里用「平台计划」用例模拟验证命令与路径拼接，但没有在真机点过一遍。
 

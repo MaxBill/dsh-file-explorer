@@ -211,6 +211,7 @@ Do those four things once and you know the whole plugin.
 
 - The host side is plain ESM (`lib/index.js`); the browser side is a hand-written `window.__ModuleLoader__` factory module (`lib/client.js`). **There is no bundling step** — change it, reload the page, done.
 - The only third-party front-end dependency is the terminal renderer **@xterm/xterm**; the host hands it to the page on demand instead of bundling it.
+- The terminal can also use **node-pty** (an `optionalDependencies` entry with prebuilt macOS / Windows binaries, nothing to compile): when it loads, it provides the real pty; otherwise the `python3` bridge is used, and plain pipes are the last resort.
 - XLSX / DOCX / ZIP parsing happens in the host on Node's standard library; the terminal gets a pty from the machine's own `/usr/bin/python3`, so nothing native is compiled.
 
 ---
@@ -308,7 +309,7 @@ Do those four things once and you know the whole plugin.
 
 - **Where**: a Terminal button right after Sort in the toolbar, and Open in terminal on a folder context menu, which starts a shell in that directory.
 - **Layout**: it docks between the file list and the status bar; drag its top grip to change the height, capped at half the window, and the height is remembered.
-- **What it runs**: a real pty (via `pty.fork` in the host's `python3` on macOS / Linux), so colours and full-screen programs such as `vim` and `top` work. Output is polled every 120 ms; keystrokes are batched every 12 ms.
+- **What it runs**: a real pty — **node-pty** when it is installed (macOS, Linux and Windows ConPTY), otherwise a `pty.fork` bridge through the host's `python3`. Colours and full-screen programs such as `vim` and `top` work, and dragging the dock passes the new size to the shell. Output is polled every 120 ms; keystrokes are batched every 12 ms.
 - **Look**: 13 px font with a 1.5 line height, and the palette follows the app between light and dark; there are no extra settings.
 - **Sessions**: only the close button ends the shell. Switching to a conversation and back reattaches the same shell and keeps what was on screen, and a terminal nobody has looked at for half an hour is reclaimed.
 - **Limits**: desktop only (the button and menu item are hidden over a remote connection), at most three sessions.
@@ -347,7 +348,7 @@ Do those four things once and you know the whole plugin.
 | Move to trash | ✅ `~/.Trash` | ✅ Recycle Bin via PowerShell, falling back to `~/.Trash` | ✅ freedesktop (`.trashinfo`, restorable) |
 | Address bar paths | ✅ POSIX | ✅ drive letters and UNC | ✅ POSIX |
 | Upload a whole folder | ✅ | ✅ | ✅ `webkitdirectory` (Chrome / Edge / Firefox; Safari degrades to picking files) |
-| Terminal | ✅ real pty | ⚠️ no pty (pipes, basic commands only) | ⚠️ not verified |
+| Terminal | ✅ real pty (node-pty / python3) | ✅ ConPTY (with node-pty; pipes otherwise) | ✅ real pty (node-pty / python3) |
 
 > ⚠️ **Windows and Linux have not been verified end to end on real machines.** Both branches follow the platform conventions (Explorer's `/select,`, the PowerShell recycle-bin call, freedesktop's `files` + `info` layout) and are covered by “platform plan” test cases in `npm test` that check command and path construction — but nobody has clicked through them on real hardware.
 
