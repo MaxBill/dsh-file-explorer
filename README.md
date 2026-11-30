@@ -2,7 +2,7 @@
 
 <img src="icon.svg" width="96" alt="文件管理器图标">
 
-<h1>文件管理器 · dsh-file-explorer</h1>
+<h2>文件管理器 · dsh-file-explorer</h2>
 
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
@@ -43,13 +43,13 @@
 `dsh plugin --profile desktop add @maxbill/dsh-file-explorer`
 
 ---
-## 目录
+### 目录
 
 [介绍](#一插件介绍) · [安装](#二安装与卸载) · [特色](#三特色功能) · [功能](#四全部功能列表) · [预览类型](#五可预览的文件类型) · [平台](#六平台支持) · [安全](#七安全边界) · [FAQ](#八常见问题faq) · [反馈](#九问题反馈) · [开发](#十附录开发与维护)
 
 ---
 
-## 一、插件介绍
+### 一、插件介绍
 
 **它是什么**：一个装进 DeepSeek Harness 的文件管理器。装上后左侧栏多一个「文件管理器」入口，点开在主栏占一整块面板，浏览器里就能完成日常的文件浏览、预览、整理与传输。
 
@@ -74,18 +74,18 @@
 
 ---
 
-## 二、安装与卸载
+### 二、安装与卸载
 
 插件包名 **`@maxbill/dsh-file-explorer`**（npm 上 `dsh-file-explorer` 已被他人占用，因此走 scope）。三种装法任选其一。
 
-### ① 从 GitHub（免 npm）
+#### ① 从 GitHub（免 npm）
 
 ```sh
 git clone https://github.com/MaxBill/dsh-file-explorer.git ~/.dsh/plugins/dsh-file-explorer
 dsh plugin --profile desktop add link:$HOME/.dsh/plugins/dsh-file-explorer
 ```
 
-### ② 从 npm
+#### ② 从 npm
 
 已发布：[https://www.npmjs.com/package/@maxbill/dsh-file-explorer](https://www.npmjs.com/package/@maxbill/dsh-file-explorer)
 
@@ -96,7 +96,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 > 国内若把 registry 设成了 CNPM 镜像，装依赖时显式带官方源亦可：
 > `npm i @maxbill/dsh-file-explorer --registry=https://registry.npmjs.org/`
 
-### ③ 手动写进 profile
+#### ③ 手动写进 profile
 
 ```jsonc
 // ~/.dsh/profiles/<profile>/package.json
@@ -108,22 +108,22 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 然后在该 profile 目录执行 `pnpm install`，重启 DSH。
 
-### 安装后怎么确认
+#### 安装后怎么确认
 
 - 左侧栏出现「**文件管理器**」入口，点开是面板而不是空白标签页。
 - 面板底部的状态栏显示当前目录条目数；右侧工具栏能切换视图。
 - 浏览器里改了插件代码（`lib/client.js`）需要 **⌘R / Ctrl+R 重载页面** 才生效；宿主端（`lib/index.js`）改动要重启 DSH。
 - Loader 里的**条目 id 仍是 `dsh-file-explorer`**（`cordis.patch.yml` 的 `id:`），加载的模块名才是 scoped 包名。
 
-### 升级
+#### 升级
 
 重新执行一次安装命令（`dsh plugin --profile desktop add @maxbill/dsh-file-explorer`）或更新 dependency 后 `pnpm install`，再重启 DSH。版本号见 [npm](https://www.npmjs.com/package/@maxbill/dsh-file-explorer) 与 [Releases](https://github.com/MaxBill/dsh-file-explorer/releases)，两者 tag 一致。
 
-### 卸载
+#### 卸载
 
 从 `dsh.profile.bundles` 与 `dependencies` 中删掉 `@maxbill/dsh-file-explorer`，再跑一次 `pnpm install`，重启 DSH。插件不在磁盘上留下缓存或配置（界面偏好存在浏览器 localStorage，清站点数据即可）。
 
-### 装好后 60 秒上手
+#### 装好后 60 秒上手
 
 1. **打开面板**：左侧栏点「文件管理器」，进到任意一个项目目录。
 2. **把目录交给 agent**：右键文件夹 → **添加为工作区**；之后在 DSH 里新建会话，agent 的读写、终端、检索都落在它下面。
@@ -134,9 +134,9 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 三、特色功能
+### 三、特色功能
 
-### 1. 与 DSH 打通：五个「接着干活」的动作
+#### 1. 与 DSH 打通：五个「接着干活」的动作
 
 - **添加为工作区** —— 文件夹右键：该目录立刻出现在 DSH 工作区列表，新会话的读写 / 终端 / 检索都落在它下面
 - **添加到会话** —— 文件右键（图片 / 文本 / PDF / Word / Excel / PPT）：文件作为**内容**进当前对话的输入框，等同拖入附件
@@ -152,7 +152,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 *拖着文件进会话 · 工具栏一键切工作区*
 
-### 2. 预览覆盖广，且不依赖第三方解析库
+#### 2. 预览覆盖广，且不依赖第三方解析库
 
 - **XLSX / DOCX 由宿主自己解析**（zip + XML），不引第三方库，不联网、不做格式转换。
 - **Markdown**：标题、粗斜体、行内代码、链接、列表（含任务清单）、**表格（含列对齐）**、引用、代码块（带语言标签）、分割线、图片。
@@ -172,7 +172,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 *面板内编辑*
 
-### 3. 搜索：当前目录 / 递归 / 内容
+#### 3. 搜索：当前目录 / 递归 / 内容
 
 - 搜索框右侧两个开关：**递归子目录**、**按内容搜索**（返回 `文件:行号` + 该行文本）。
 - 结果**沿用当前视图**：图标视图出磁贴、列表视图出带「类型 / 大小 / 修改时间」的行、分类视图按类型分组，不另做一套样式。
@@ -183,35 +183,35 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 *内容搜索：命中行号 + 等宽片段 + 关键词高亮，结果沿用当前视图*
 
-### 4. 拖拽三向互通
+#### 4. 拖拽三向互通
 
 - **面板内拖到文件夹行** —— **移动**（拖到空白处 = 移到当前目录；禁止拖进自己的子目录）
 - **从系统拖文件进面板** —— **导入**到当前目录，带进度（本机也生效，不再只在远程出现）
 - **桌面端把文件行拖出窗口** —— 交给访达 / 资源管理器**保存原文件**（Chromium 的 `DownloadURL`；不支持时降级为路径文本）
 
-### 5. 实时刷新：外部改了也能看见
+#### 5. 实时刷新：外部改了也能看见
 
 - 每 **1.6 秒**比对一次廉价指纹（目录 mtime + 条目数、预览文件 mtime + 大小），页面隐藏时暂停。
 - 目录变了 → 列表自动刷新并保留选中项；预览中的文件变了 → 出现「**已变更 · 重新加载**」提示，不会覆盖你正在编辑的草稿。
 
-### 6. 面板内编辑 + 冲突保护
+#### 6. 面板内编辑 + 冲突保护
 
 - 文本 / Markdown / CSV / JSON 可点「编辑」直接改，`⌘S` 保存，脏标记提示未保存，保存按钮左侧显示行数。
 - 写入走 DSH 的 `ctx.fs`（原子写 + 版本守卫）：文件被外部改过时宿主返回 **409**，编辑器给「重新加载 / 覆盖保存」二选一，不静默覆盖。
 - 二进制扩展名（zip / 图片 / 音视频等）不给编辑入口，避免把无法往返的字节写回去。
 
-### 7. 零依赖、零构建
+#### 7. 零依赖、零构建
 
 - 宿主端是普通 ESM（`lib/index.js`），浏览器端是手写的 `window.__ModuleLoader__` 工厂模块（`lib/client.js`），**没有打包步骤**，改完重载页面即生效。
 - 运行时只需要 React（由 DSH 提供）；XLSX / DOCX / ZIP 的解析都在宿主用 Node 标准库完成。
 
 ---
 
-## 四、全部功能列表
+### 四、全部功能列表
 
 > 浏览与导航 · 预览详情编辑 · 文件操作 · 搜索 · DSH 集成 · 外观设置 · 快捷键 · 右键菜单
 
-### 4.1 浏览与导航
+#### 4.1 浏览与导航
 
 - **三种视图** —— 图标（104px 网格，名字最多两行、中文按双倍宽度截断）、列表（名称 / 类型 / 大小 / 修改时间，列宽可拖、双击恢复）、分类（按类型分组，彩色概览条 + 分组计数与总大小，可折叠）
 - **面包屑** —— 显示完整路径层级，可点击任意一级跳转
@@ -226,7 +226,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 *图标视图 · 分类视图*
 
-### 4.2 预览、详情与编辑
+#### 4.2 预览、详情与编辑
 
 - **右侧面板** —— 按扩展名分流渲染（见[第五节](#五可预览的文件类型)），默认收起，工具栏最右按钮展开
 - **详情模式** —— 名称 / 类型 / 大小 / 位置 / 创建时间 / 修改时间 / 权限；文件夹额外给条目数
@@ -235,7 +235,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **用默认应用打开** —— macOS `open` / Windows `start` / Linux `xdg-open`；远程访问时隐藏
 - **在访达中显示** —— macOS `open -R` / Windows `explorer /select,` / Linux FileManager1（服务缺失时退回打开所在目录）
 
-### 4.3 文件操作
+#### 4.3 文件操作
 
 - **新建** —— 文件夹 / 文件（空文件），重名自动避让
 - **重命名** —— `F2`，预选不含扩展名的部分
@@ -251,7 +251,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **Git 角标** —— 仓库内显示已修改 / 未跟踪 / 已暂存 / 已删除 / 冲突彩色圆点，悬停看状态；只读 `git status --porcelain`，`GIT_OPTIONAL_LOCKS=0`，绝不碰索引
 - **实时刷新** —— 外部改动自动出现在列表；预览变更给出重新加载提示
 
-### 4.4 搜索
+#### 4.4 搜索
 
 - **当前目录筛选** —— 输入即筛，不请求宿主
 - **递归子目录** —— 扩到整棵子树，结果列表带 `名称 / 父目录 / 大小`
@@ -259,7 +259,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **结果复用视图** —— 图标 / 列表 / 分类三种视图直接渲染结果，点击选中、双击跳到所在目录并选中（内容命中直接打开预览）
 - **预算与提示** —— 数量徽章、截断标记、扫描项数与耗时；空态给出「换个关键词 / 打开递归」提示
 
-### 4.5 与 DSH 的集成
+#### 4.5 与 DSH 的集成
 
 - **添加为工作区** —— 文件夹右键，写入 DSH 工作区列表
 - **添加到会话** —— 图片 / 文本 / PDF / Word / Excel / PPT 右键，作为附件进输入框
@@ -267,14 +267,14 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **拖进会话** —— 选中拖出列表，落点为附件或 `@路径`
 - **工作区切换** —— 工具栏左侧下拉，读 `ctx.workspaces` 实时快照
 
-### 4.6 外观与设置
+#### 4.6 外观与设置
 
 - **切换动画** —— 滑动（默认）/ 淡入 / 缩放 / 上浮 / 回弹；原地刷新只淡入；系统「减弱动态效果」时自动关闭
 - **多语言** —— 中文 / English，默认「自动」跟随系统
 - **选项窗口** —— **更多 → 选项**，分显示 / 视图 / 分类视图 / 右侧面板 / 切换动画 / 语言，与工具栏同步
 - **关于** —— 版本、作者、构建日期、仓库，直接读 `package.json`
 
-### 4.7 键盘快捷键
+#### 4.7 键盘快捷键
 
 > 以下快捷键在**文件列表获得焦点时**生效；输入框内、编辑器内不触发（`⌘S` 例外，只在编辑器里生效）。
 
@@ -287,7 +287,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **撤销与保存** —— `⌘Z` 撤销上一步，`⌘S` 编辑器内保存
 - **退出** —— `Esc` 关闭浮层 / 菜单 / 清空选择
 
-### 4.8 右键菜单
+#### 4.8 右键菜单
 
 | 位置 | 条目 |
 |:--|:--|
@@ -298,7 +298,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 五、可预览的文件类型
+### 五、可预览的文件类型
 
 | 类型 | 扩展名 | 渲染方式 | 上限 |
 |:--|:--|:--|:--|
@@ -320,7 +320,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 六、平台支持
+### 六、平台支持
 
 | 能力 | macOS | Windows | Linux |
 |:--|:--:|:--:|:--:|
@@ -337,7 +337,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 **验证环境**：DSH 桌面版 **0.2.2-rc.5** · macOS · Chrome / Safari。
 
-### 远程访问时的差异
+#### 远程访问时的差异
 
 通过 LAN 或隧道用浏览器访问时，**在宿主上执行且需要桌面会话**的动作会自动隐藏，状态栏显示「远程访问 · 本机操作已隐藏」：
 
@@ -351,7 +351,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 七、安全边界
+### 七、安全边界
 
 **路径**
 
@@ -393,39 +393,39 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 八、常见问题（FAQ）
+### 八、常见问题（FAQ）
 
-### 打开面板是空白 / 一直转圈？
+#### 打开面板是空白 / 一直转圈？
 
 多半是宿主端没起来或版本不一致。先 `⌘R` 重载页面；还不行就看 DSH 宿主日志里有没有 `/api/file-explorer` 的报错，并确认插件版本与 DSH 版本匹配（面板 **更多 → 关于** 可看版本）。
 
-### 为什么看不到 `/etc`、`/tmp` 或别的用户目录？
+#### 为什么看不到 `/etc`、`/tmp` 或别的用户目录？
 
 浏览根固定为当前用户主目录（`$HOME`），这是刻意设计的边界：任何路径都会先 `realpath` 再校验，越界返回 403。需要在别处工作时，把目录放进主目录，或建一个符号链接指向它。
 
-### 改了插件代码，界面没变化？
+#### 改了插件代码，界面没变化？
 
 客户端（`lib/client.js`）改动：`⌘R` 重载页面即可。宿主端（`lib/index.js`）改动：必须重启 DSH 进程。
 
-### 远程访问时，「用默认应用打开 / 在访达中显示 / 删除」不见了？
+#### 远程访问时，「用默认应用打开 / 在访达中显示 / 删除」不见了？
 
 这三个动作要在宿主的桌面上执行，浏览器不在本机时会自动隐藏，状态栏会显示「远程访问 · 本机操作已隐藏」。反过来，**上传**只在这种场景出现（把本机文件送到宿主）。
 
-### 某个文件点开预览是「元信息」，或者提示太大？
+#### 某个文件点开预览是「元信息」，或者提示太大？
 
 先看[第五节](#五可预览的文件类型)的支持列表：二进制与未支持的 Office 格式只给元信息 + 「用默认应用打开」。文本超过 512 KB、图片超过 8 MB 会截断或只给提示；Excel 最多 500 行、CSV 200 行。
 
-### 删掉的文件去哪了？还能找回吗？
+#### 删掉的文件去哪了？还能找回吗？
 
 进的是**系统废纸篓**（macOS `~/.Trash`、Windows 回收站、Linux freedesktop 废纸篓），可以从系统里还原；面板内也可以直接 `⌘Z` 撤销这一步删除。
 
-### 为什么本机访问时看不到「上传」按钮？
+#### 为什么本机访问时看不到「上传」按钮？
 
 文件就在同一块磁盘上，用「新建 / 粘贴」或直接拖拽更直接；「上传」是给远程场景准备的通道，所以只在那时出现。
 
 ---
 
-## 九、问题反馈
+### 九、问题反馈
 
 - 仓库：[https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
 - 问题反馈：[https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues)
@@ -444,9 +444,9 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 ---
 
-## 十、附录：开发与维护
+### 十、附录：开发与维护
 
-### 开发
+#### 开发
 
 ```sh
 npm test        # 宿主端 HTTP 接口测试，在 $HOME 下的临时目录里做，结束后清理
@@ -462,7 +462,7 @@ npm test        # 宿主端 HTTP 接口测试，在 $HOME 下的临时目录里�
 | `assets/icons/` | 12 个可直接取用的双色 SVG（`node scripts/export-icons.mjs` 从 `SHAPES` 导出） |
 | `test/host-api.test.mjs` | 宿主接口测试（含三平台命令计划） |
 
-### 发布到 npm（维护者）
+#### 发布到 npm（维护者）
 
 本机 registry 常被设成 **CNPM 镜像**（`registry.npmmirror.com`）——镜像只做加速，**不能注册、不能登录、不能发布**。官方源需要单独登录：
 
@@ -474,7 +474,7 @@ npm view @maxbill/dsh-file-explorer version --registry=https://registry.npmjs.or
 
 `publishConfig` 同时声明 `access: "public"` 与官方 `registry`，镜像配置不会被误用；发布前确认 `version` 与 GitHub Release 的 tag 一致。
 
-### 分支模型
+#### 分支模型
 
 - `main`：稳定分支，只通过 PR 从 `develop` 合并（已开分支保护，禁止强推与删除）。
 - `develop`：日常开发，跑完测试再合。
@@ -489,7 +489,7 @@ gh pr create --base main --head develop
 git switch develop && git fetch origin && git reset --hard origin/main
 ```
 
-### 开发者与许可
+#### 开发者与许可
 
 - **作者** —— **MaxBill**（[GitHub](https://github.com/MaxBill)）
 - **仓库** —— [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)

@@ -2,7 +2,7 @@
 
 <img src="icon.svg" width="96" alt="File Explorer icon">
 
-<h1>File Explorer · dsh-file-explorer</h1>
+<h2>File Explorer · dsh-file-explorer</h2>
 
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
@@ -44,13 +44,13 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 ---
 
-## Contents
+### Contents
 
 [Introduction](#1-introduction) · [Install](#2-install-and-uninstall) · [Highlights](#3-highlights) · [Features](#4-feature-list) · [Preview types](#5-previewable-file-types) · [Platforms](#6-platform-support) · [Security](#7-security-boundaries) · [FAQ](#8-faq) · [Feedback](#9-feedback) · [Development](#10-appendix-development-and-maintenance)
 
 ---
 
-## 1. Introduction
+### 1. Introduction
 
 **What it is** — a file manager that lives inside DeepSeek Harness. Once installed, the left sidebar gains a `File Explorer` entry; opening it fills the main column with a full panel, so browsing, previewing, tidying and transferring files all happen in the browser.
 
@@ -75,18 +75,18 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 ---
 
-## 2. Install and uninstall
+### 2. Install and uninstall
 
 The package is **`@maxbill/dsh-file-explorer`** (`dsh-file-explorer` was already taken on npm, hence the scope). Pick whichever install route suits you.
 
-### ① From GitHub (no npm)
+#### ① From GitHub (no npm)
 
 ```sh
 git clone https://github.com/MaxBill/dsh-file-explorer.git ~/.dsh/plugins/dsh-file-explorer
 dsh plugin --profile desktop add link:$HOME/.dsh/plugins/dsh-file-explorer
 ```
 
-### ② From npm
+#### ② From npm
 
 Published: [https://www.npmjs.com/package/@maxbill/dsh-file-explorer](https://www.npmjs.com/package/@maxbill/dsh-file-explorer)
 
@@ -97,7 +97,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 > If your registry is set to a CNPM mirror, you can still install dependencies from the official registry explicitly:
 > `npm i @maxbill/dsh-file-explorer --registry=https://registry.npmjs.org/`
 
-### ③ Write it into a profile by hand
+#### ③ Write it into a profile by hand
 
 ```jsonc
 // ~/.dsh/profiles/<profile>/package.json
@@ -109,22 +109,22 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 Then run `pnpm install` in that profile directory and restart DSH.
 
-### How to verify the install
+#### How to verify the install
 
 - A **File Explorer** entry appears in the left sidebar, and clicking it shows the panel (not a blank tab).
 - The status bar at the bottom shows the entry count of the current directory, and the right-hand toolbar switches views.
 - Client-side changes (`lib/client.js`) need a page reload (**⌘R / Ctrl+R**); host-side changes (`lib/index.js`) need a DSH restart.
 - The Loader entry id is still **`dsh-file-explorer`** (`id:` in `cordis.patch.yml`); only the module name is scoped.
 
-### Upgrading
+#### Upgrading
 
 Run the install command again (`dsh plugin --profile desktop add @maxbill/dsh-file-explorer`), or bump the dependency and run `pnpm install`, then restart DSH. The version is shown on [npm](https://www.npmjs.com/package/@maxbill/dsh-file-explorer) and in [Releases](https://github.com/MaxBill/dsh-file-explorer/releases); both use the same tag.
 
-### Uninstalling
+#### Uninstalling
 
 Remove `@maxbill/dsh-file-explorer` from `dsh.profile.bundles` and `dependencies`, run `pnpm install` again and restart DSH. The plugin leaves no cache or config on disk (UI preferences live in browser localStorage — clearing site data is enough).
 
-### Your first 60 seconds
+#### Your first 60 seconds
 
 1. **Open the panel** — click *File Explorer* in the sidebar and walk into any project directory.
 2. **Hand a directory to the agent** — right-click a folder → **Add as workspace**. New DSH sessions now read, write, run and search inside it.
@@ -135,9 +135,9 @@ Do those four things once and you know the whole plugin.
 
 ---
 
-## 3. Highlights
+### 3. Highlights
 
-### 1. Five “keep working” actions that connect to DSH
+#### 1. Five “keep working” actions that connect to DSH
 
 - **Add as workspace** — right-click a folder: it appears in DSH's workspace list immediately, and every new session reads / runs / searches underneath it
 - **Add to conversation** — right-click a file (image / text / PDF / Word / Excel / PPT): its **contents** go into the composer, exactly like dropping an attachment
@@ -153,7 +153,7 @@ Do those four things once and you know the whole plugin.
 
 *Dragging a file into the conversation · one-click workspace switch*
 
-### 2. Broad preview coverage with no third-party parsers
+#### 2. Broad preview coverage with no third-party parsers
 
 - **XLSX / DOCX are parsed by the host itself** (zip + XML): no third-party library, no network, no format conversion.
 - **Markdown** — headings, bold / italic, inline code, links, lists (including task lists), **tables (with column alignment)**, quotes, fenced code (with language labels), rules and images.
@@ -173,7 +173,7 @@ Do those four things once and you know the whole plugin.
 
 *Editing in the panel*
 
-### 3. Search: current directory / recursive / content
+#### 3. Search: current directory / recursive / content
 
 - Two toggles to the right of the search box: **search subdirectories** and **search file contents** (returns `file:line` plus that line's text).
 - Results **reuse the current view**: icon view produces tiles, list view produces rows with type / size / modified, grouped view groups by type — no second set of styles.
@@ -184,35 +184,35 @@ Do those four things once and you know the whole plugin.
 
 *Content search: line numbers + monospace snippet + highlighting, rendered in the current view*
 
-### 4. Drag and drop in three directions
+#### 4. Drag and drop in three directions
 
 - **Drag a row onto a folder in the panel** — **moves** it (dropping on empty space moves it to the current directory; dropping a folder into its own descendant is refused)
 - **Drag a file from the OS into the panel** — **imports** it into the current directory with progress (works locally too, not just over a remote connection)
 - **Drag a row out of the window** — hands the original file to Finder / Explorer (Chromium's `DownloadURL`; falls back to the path as text when unsupported)
 
-### 5. Live refresh: external changes show up
+#### 5. Live refresh: external changes show up
 
 - Every **1.6 s** it compares a cheap fingerprint (directory mtime + entry count, preview file mtime + size); paused while the page is hidden.
 - Directory changed → the list refreshes and keeps the selection; the previewed file changed → a “**changed · reload**” notice appears, and your draft is never overwritten.
 
-### 6. In-panel editing with conflict protection
+#### 6. In-panel editing with conflict protection
 
 - Text / Markdown / CSV / JSON can be edited in place; `⌘S` saves, a dirty marker flags unsaved work, and the line count sits next to the save button.
 - Writes go through DSH's `ctx.fs` (atomic write + version guard): if the file changed on disk after you opened it, the host returns **409** and the editor offers *reload* or *overwrite* — never a silent overwrite.
 - Binary extensions (zip / images / media …) have no edit button, so bytes that cannot round-trip are never written back.
 
-### 7. Zero dependencies, zero build step
+#### 7. Zero dependencies, zero build step
 
 - The host side is plain ESM (`lib/index.js`); the browser side is a hand-written `window.__ModuleLoader__` factory module (`lib/client.js`). **There is no bundling step** — change it, reload the page, done.
 - At runtime it only needs React (provided by DSH); XLSX / DOCX / ZIP parsing all happens in the host using Node's standard library.
 
 ---
 
-## 4. Feature list
+### 4. Feature list
 
 > Browsing and navigation · preview, details and editing · file operations · search · DSH integration · appearance · shortcuts · context menu
 
-### 4.1 Browsing and navigation
+#### 4.1 Browsing and navigation
 
 - **Three views** — icons (104 px grid, names wrap to two lines, CJK counted as double width), list (name / type / size / modified, draggable column widths, double-click to reset), grouped (grouped by type, coloured overview bar + per-group count and total size, collapsible)
 - **Breadcrumbs** — the full path hierarchy; click any level to jump there
@@ -227,7 +227,7 @@ Do those four things once and you know the whole plugin.
 
 *Icon view · grouped view*
 
-### 4.2 Preview, details and editing
+#### 4.2 Preview, details and editing
 
 - **Right pane** — renders by extension (see [section 5](#5-previewable-file-types)); collapsed by default, opened from the rightmost toolbar button
 - **Details mode** — name / type / size / location / created / modified / permissions; folders also report their entry count
@@ -236,7 +236,7 @@ Do those four things once and you know the whole plugin.
 - **Open with default app** — macOS `open` / Windows `start` / Linux `xdg-open`; hidden over a remote connection
 - **Reveal in file manager** — macOS `open -R` / Windows `explorer /select,` / Linux FileManager1 (falls back to opening the containing directory when the service is missing)
 
-### 4.3 File operations
+#### 4.3 File operations
 
 - **New** — folder / file (empty), with automatic name avoidance on collision
 - **Rename** — `F2`, pre-selecting everything except the extension
@@ -252,7 +252,7 @@ Do those four things once and you know the whole plugin.
 - **Git badges** — inside a repository, coloured dots for modified / untracked / staged / deleted / conflicted, with a status tooltip. Read-only `git status --porcelain` with `GIT_OPTIONAL_LOCKS=0`; the index is never touched
 - **Live refresh** — external changes appear in the list; a previewed file offers a reload prompt
 
-### 4.4 Search
+#### 4.4 Search
 
 - **Filter the current directory** — filters as you type, no host request
 - **Recursive** — expands to the whole subtree; rows carry `name / parent / size`
@@ -260,7 +260,7 @@ Do those four things once and you know the whole plugin.
 - **Results reuse the view** — icons / list / grouped render the results directly; click to select, double-click to jump to the containing directory (a content hit opens the preview)
 - **Budgets and feedback** — count badge, truncation marker, scanned entries and elapsed time; the empty state suggests a different keyword or enabling recursion
 
-### 4.5 DSH integration
+#### 4.5 DSH integration
 
 - **Add as workspace** — right-click a folder, written into DSH's workspace list
 - **Add to conversation** — right-click an image / text / PDF / Word / Excel / PPT file, sent as an attachment into the composer
@@ -268,14 +268,14 @@ Do those four things once and you know the whole plugin.
 - **Drag into the conversation** — drag the selection out of the list; it lands as an attachment or `@path`
 - **Workspace switching** — the toolbar drop-down reads a live snapshot from `ctx.workspaces`
 
-### 4.6 Appearance and settings
+#### 4.6 Appearance and settings
 
 - **Transition animations** — slide (default) / fade / zoom / rise / bounce; in-place refreshes only fade; automatically off when the system asks for reduced motion
 - **Languages** — Chinese / English, default *Auto* (follows the system)
 - **Options window** — **More → Options**, with display / view / grouped view / right pane / animation / language, kept in sync with the toolbar
 - **About** — version, author, build date and repository, read straight from `package.json`
 
-### 4.7 Keyboard shortcuts
+#### 4.7 Keyboard shortcuts
 
 > These work while the **file list has focus**; they do not fire inside inputs or the editor (`⌘S` being the exception — it only works in the editor).
 
@@ -288,7 +288,7 @@ Do those four things once and you know the whole plugin.
 - **Undo and save** — `⌘Z` undoes the last step, `⌘S` saves in the editor
 - **Dismiss** — `Esc` closes an overlay, a menu, or clears the selection
 
-### 4.8 Context menu
+#### 4.8 Context menu
 
 | Where | Entries |
 |:--|:--|
@@ -299,7 +299,7 @@ Do those four things once and you know the whole plugin.
 
 ---
 
-## 5. Previewable file types
+### 5. Previewable file types
 
 | Type | Extensions | How it renders | Limit |
 |:--|:--|:--|:--|
@@ -321,7 +321,7 @@ Do those four things once and you know the whole plugin.
 
 ---
 
-## 6. Platform support
+### 6. Platform support
 
 | Capability | macOS | Windows | Linux |
 |:--|:--:|:--:|:--:|
@@ -338,7 +338,7 @@ Do those four things once and you know the whole plugin.
 
 **Verified on**: DSH desktop **0.2.2-rc.5** · macOS · Chrome / Safari.
 
-### What changes when you access it remotely
+#### What changes when you access it remotely
 
 When you use DSH from another machine over the LAN or a tunnel, actions that **run on the host and need a desktop session** are hidden automatically and the status bar shows “remote · local actions hidden”:
 
@@ -352,7 +352,7 @@ The decision is made from the request's origin: a loopback Host counts as local;
 
 ---
 
-## 7. Security boundaries
+### 7. Security boundaries
 
 **Paths**
 
@@ -394,39 +394,39 @@ The decision is made from the request's origin: a loopback Host counts as local;
 
 ---
 
-## 8. FAQ
+### 8. FAQ
 
-### The panel is blank or keeps spinning?
+#### The panel is blank or keeps spinning?
 
 Usually the host side is not running, or the versions do not match. Reload the page with `⌘R` first; if that does not help, look for `/api/file-explorer` errors in the DSH host log and check that the plugin version matches your DSH version (see **More → About** in the panel).
 
-### Why can't I see `/etc`, `/tmp` or another user's home directory?
+#### Why can't I see `/etc`, `/tmp` or another user's home directory?
 
 The browse root is fixed to the current user's home directory (`$HOME`). That is deliberate: every path is `realpath()`-ed and validated first, and escapes return 403. To work elsewhere, put the directory inside your home or create a symlink to it.
 
-### I changed the plugin code but nothing happened?
+#### I changed the plugin code but nothing happened?
 
 Client changes (`lib/client.js`): reload the page with `⌘R`. Host changes (`lib/index.js`): restart the DSH process.
 
-### Over a remote connection, “open with default app / reveal in Finder / delete” disappeared?
+#### Over a remote connection, “open with default app / reveal in Finder / delete” disappeared?
 
 Those three actions run on the host's desktop, so they are hidden when the browser is not on that machine; the status bar shows “remote · local actions hidden”. Conversely, **upload** appears only in that situation (sending files from your machine to the host).
 
-### A file only shows “metadata”, or the preview says it is too large?
+#### A file only shows “metadata”, or the preview says it is too large?
 
 Check the support list in [section 5](#5-previewable-file-types): binaries and unsupported Office formats only get metadata plus *open with default app*. Text over 512 KB and images over 8 MB are truncated or announced instead of rendered; Excel stops at 500 rows and CSV at 200.
 
-### Where do deleted files go, and can I get them back?
+#### Where do deleted files go, and can I get them back?
 
 They go to the **system trash** (macOS `~/.Trash`, the Windows Recycle Bin, the freedesktop trash on Linux) and can be restored from there. Inside the panel you can also press `⌘Z` to undo that deletion.
 
-### Why is there no “Upload” button when I am on the same machine?
+#### Why is there no “Upload” button when I am on the same machine?
 
 The files are already on that disk, so *new file* / *paste* / dragging are more direct. Upload exists for the remote case, so it only appears there.
 
 ---
 
-## 9. Feedback
+### 9. Feedback
 
 - Repository: [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
 - Issues: [https://github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues)
@@ -445,9 +445,9 @@ Known limitations: Windows / Linux are not verified on real machines (see [secti
 
 ---
 
-## 10. Appendix: development and maintenance
+### 10. Appendix: development and maintenance
 
-### Development
+#### Development
 
 ```sh
 npm test        # host HTTP API tests, run in a temp directory under $HOME and cleaned up afterwards
@@ -463,7 +463,7 @@ There is no build step: `lib/index.js` is plain ESM and `lib/client.js` is a han
 | `assets/icons/` | 12 ready-to-use two-tone SVGs (`node scripts/export-icons.mjs` exports them from `SHAPES`) |
 | `test/host-api.test.mjs` | Host API tests (including the three-platform command plans) |
 
-### Publishing to npm (maintainers)
+#### Publishing to npm (maintainers)
 
 A machine's registry is often set to a **CNPM mirror** (`registry.npmmirror.com`) — mirrors only accelerate reads; you cannot register, log in or publish through them. The official registry needs its own login:
 
@@ -475,7 +475,7 @@ npm view @maxbill/dsh-file-explorer version --registry=https://registry.npmjs.or
 
 `publishConfig` declares both `access: "public"` and the official `registry`, so a mirror configuration cannot be used by accident. Before publishing, make sure `version` matches the GitHub Release tag.
 
-### Branch model
+#### Branch model
 
 - `main` — stable; only merged from `develop` through a pull request (branch protection is on: no force-push, no deletion).
 - `develop` — day-to-day work; merge after the tests pass.
@@ -490,7 +490,7 @@ gh pr create --base main --head develop
 git switch develop && git fetch origin && git reset --hard origin/main
 ```
 
-### Author and licence
+#### Author and licence
 
 - **Author** — **MaxBill** ([GitHub](https://github.com/MaxBill))
 - **Repository** — [https://github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer)
