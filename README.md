@@ -163,7 +163,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **XLSX / DOCX 由宿主自己解析**（zip + XML），不引第三方库，不联网、不做格式转换。
 - **Markdown**：标题、粗斜体、行内代码、链接、列表（含任务清单）、**表格（含列对齐）**、引用、代码块（带语言标签）、分割线、图片。
 - **JSON**：格式化源码视图 —— 行号栏、分支折叠（`[ … ]`）、缩进导轨、键 / 字符串 / 数字 / 布尔 / null 分色；工具栏「复制 / 展开全部 / 折叠全部」；解析失败退回源码并说明原因。
-- **图片 / PDF / HTML / 音视频**：图片直连 `/raw` 不转 base64；PDF 用浏览器阅读器；HTML 进沙箱 iframe 不执行脚本；音视频用原生播放器。
+- **图片 / PDF / HTML / 音视频**：图片直连 `/raw` 不转 base64；PDF 用浏览器阅读器；HTML 在沙箱 iframe 里打开，脚本可运行、相对路径的 CSS / JS / 图片一并加载；音视频用原生播放器。
 - **空格快速预览（Quick Look）**：选中任意条目按空格，居中浮层直接看内容，再按空格 / `Esc` 关闭，点外部也关。
 
 ![空格快速预览](docs/quick-look.png)
@@ -315,7 +315,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 | 表格 | `csv` `tsv` | 首行表头，支持引号内逗号 | 200 行 |
 | Excel | `xlsx` `xlsm` | 宿主解析 zip+XML，按工作表分页签，首行表头 | 500 行（列按工作表实际列数） |
 | Word | `docx` `docm` | 宿主解析：标题 / 正文 / 项目符号 / 表格按文档顺序还原，只取文字 | 4000 个块；表格 200 行 × 40 列 |
-| HTML | `html` `htm` | 沙箱 iframe，不执行脚本 | 512 KB |
+| HTML | `html` `htm` | 运行在沙箱 iframe 里：CSS / JS / 同目录图片一并加载，可「在新窗口打开」 | 8 MB |
 | 音频 | `mp3` `wav` `m4a` `flac` `ogg` `opus` `aiff` | 原生播放器 | 浏览器决定 |
 | 视频 | `mp4` `mov` `webm` `ogv` | 原生播放器 | 浏览器决定 |
 | 文本 / 代码 | 其余文本类 | 等宽只读 | 512 KB |
@@ -366,7 +366,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 **鉴权**
 
-- 宿主端 **25 条路由**全部注册在 DSH 的 `connection` 服务上（`ctx.connection.fetch.register`），鉴权、Host / Origin 校验、浏览器登录态由宿主统一把关，插件不自己实现认证。
+- 宿主端 **26 条路由**全部注册在 DSH 的 `connection` 服务上（`ctx.connection.fetch.register`），鉴权、Host / Origin 校验、浏览器登录态由宿主统一把关，插件不自己实现认证。
 
 **写入**
 
@@ -378,6 +378,11 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 - ZIP 解压会拒绝任何试图跳出目标目录的条目（`..`、绝对路径、符号链接穿越）。
 - 上传流式落盘（不整块进内存），单文件上限 **512 MB**；下载只读。
+
+**HTML 预览**
+
+- 页面在一个 `allow-scripts allow-same-origin` 的 iframe 里运行，效果等同用浏览器直接打开这个本地文件：脚本会执行，同目录的 CSS / JS / 图片照常加载。
+- 因此预览也只应打开你自己信任的 HTML 文件；页面能发起的网络请求不受插件限制。
 
 **预览与列表限额**
 
@@ -462,7 +467,7 @@ npm test        # 宿主端 HTTP 接口测试，在 $HOME 下的临时目录里�
 
 | 文件 | 作用 |
 |:--|:--|
-| `lib/index.js` | Host 端：把 `/api/file-explorer` 的 25 条路由注册到 DSH `connection` 服务，路径统一 `realpath` 收敛在 `$HOME` |
+| `lib/index.js` | Host 端：把 `/api/file-explorer` 的 26 条路由注册到 DSH `connection` 服务，路径统一 `realpath` 收敛在 `$HOME` |
 | `lib/client.js` | 浏览器端：注册左侧栏图标与 `main` 面板，零依赖（只要 `react`） |
 | `cordis.patch.yml` | Bundle patch，把 Loader 条目 `dsh-file-explorer` 插入 |
 | `assets/icons/` | 12 个可直接取用的双色 SVG（`node scripts/export-icons.mjs` 从 `SHAPES` 导出） |
