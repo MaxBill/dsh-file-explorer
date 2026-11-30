@@ -207,10 +207,11 @@ Do those four things once and you know the whole plugin.
 - Writes go through DSH's `ctx.fs` (atomic write + version guard): if the file changed on disk after you opened it, the host returns **409** and the editor offers *reload* or *overwrite* — never a silent overwrite.
 - Binary extensions (zip / images / media …) have no edit button, so bytes that cannot round-trip are never written back.
 
-#### 7. Zero dependencies, zero build step
+#### 7. Very few dependencies, still no build step
 
 - The host side is plain ESM (`lib/index.js`); the browser side is a hand-written `window.__ModuleLoader__` factory module (`lib/client.js`). **There is no bundling step** — change it, reload the page, done.
-- At runtime it only needs React (provided by DSH); XLSX / DOCX / ZIP parsing all happens in the host using Node's standard library.
+- The only third-party front-end dependency is the terminal renderer **@xterm/xterm**; the host hands it to the page on demand instead of bundling it.
+- XLSX / DOCX / ZIP parsing happens in the host on Node's standard library; the terminal gets a pty from the machine's own `/usr/bin/python3`, so nothing native is compiled.
 
 ---
 
@@ -303,6 +304,13 @@ Do those four things once and you know the whole plugin.
 | Folders, extra | **Add as workspace** |
 | Empty space | New folder…, new file…, paste, reveal current folder in file manager, refresh |
 
+#### 4.9 Terminal
+
+- **Where**: a Terminal button right after Sort in the toolbar, and Open in terminal on a folder context menu, which starts a shell in that directory.
+- **Layout**: it docks between the file list and the status bar; drag its top grip to change the height, capped at half the window, and the height is remembered.
+- **What it runs**: a real pty (via `pty.fork` in the host's `python3` on macOS / Linux), so colours and full-screen programs such as `vim` and `top` work. Output is polled every 120 ms; keystrokes are batched every 12 ms.
+- **Limits**: desktop only (the button and menu item are hidden over a remote connection), at most three sessions, and the process ends when the terminal or panel closes.
+
 ---
 
 ### 5. Previewable file types
@@ -337,6 +345,7 @@ Do those four things once and you know the whole plugin.
 | Move to trash | ✅ `~/.Trash` | ✅ Recycle Bin via PowerShell, falling back to `~/.Trash` | ✅ freedesktop (`.trashinfo`, restorable) |
 | Address bar paths | ✅ POSIX | ✅ drive letters and UNC | ✅ POSIX |
 | Upload a whole folder | ✅ | ✅ | ✅ `webkitdirectory` (Chrome / Edge / Firefox; Safari degrades to picking files) |
+| Terminal | ✅ real pty | ⚠️ no pty (pipes, basic commands only) | ⚠️ not verified |
 
 > ⚠️ **Windows and Linux have not been verified end to end on real machines.** Both branches follow the platform conventions (Explorer's `/select,`, the PowerShell recycle-bin call, freedesktop's `files` + `info` layout) and are covered by “platform plan” test cases in `npm test` that check command and path construction — but nobody has clicked through them on real hardware.
 
@@ -392,6 +401,11 @@ The decision is made from the request's origin: a loopback Host counts as local;
 - **Excel / Word / CSV** — 500 rows / 4000 blocks (tables 200 rows) / 200 rows
 - **Search** — 4000 entries, 200 hits, 4 seconds
 - **Upload** — 512 MB
+
+**Terminal**
+
+- The terminal runs commands on the host machine, exactly like a shell there. It is only offered when the browser reached us over loopback; a remote browser gets 403.
+- Closing the terminal or the panel ends the process, and at most three sessions are kept.
 
 **Git**
 
@@ -468,7 +482,7 @@ There is no build step: `lib/index.js` is plain ESM and `lib/client.js` is a han
 | File | Purpose |
 |:--|:--|
 | `lib/index.js` | Host side: registers the 25 `/api/file-explorer` routes on DSH's `connection` service, with every path `realpath`-ed into `$HOME` |
-| `lib/client.js` | Browser side: registers the sidebar icon and the `main` panel; zero dependencies (only `react`) |
+| `lib/client.js` | Browser side: registers the sidebar icon and the `main` panel; needs only the host's `react` plus a lazily loaded xterm |
 | `cordis.patch.yml` | Bundle patch that inserts the Loader entry `dsh-file-explorer` |
 | `assets/icons/` | 12 ready-to-use two-tone SVGs (`node scripts/export-icons.mjs` exports them from `SHAPES`) |
 | `test/host-api.test.mjs` | Host API tests (including the three-platform command plans) |
