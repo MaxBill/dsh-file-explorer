@@ -309,7 +309,7 @@ Do those four things once and you know the whole plugin.
 
 - **Where**: a Terminal button right after Sort in the toolbar, and Open in terminal on a folder context menu, which starts a shell in that directory.
 - **Layout**: it docks between the file list and the status bar; drag its top grip to change the height, capped at half the window, and the height is remembered.
-- **Tabs**: the header is a tab strip — one tab per shell, named after its folder (the full path is in the tooltip). The × closes that terminal and + opens another one; clicking a tab switches to it, and the shells you switch away from keep running.
+- **Tabs**: the header is a tab strip — one tab per shell, named after its folder (the full path is in the tooltip), and **double-clicking a tab name renames it**. The × closes that terminal and + opens another one; clicking a tab switches to it, and the shells you switch away from keep running.
 - **What it runs**: a real pty — **node-pty** when it is installed (macOS, Linux and Windows ConPTY), otherwise a `pty.fork` bridge through the host's `python3`. Colours and full-screen programs such as `vim` and `top` work, and dragging the dock passes the new size to the shell. Output is polled every 120 ms; keystrokes are batched every 12 ms.
 - **Look**: 13 px font with a 1.5 line height, and the palette follows the app between light and dark; there are no extra settings.
 - **Sessions**: only the close button ends the shell. Switching to a conversation and back reattaches the same shell and keeps what was on screen, and a terminal nobody has looked at for half an hour is reclaimed.
