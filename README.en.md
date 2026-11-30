@@ -29,12 +29,18 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 <p align="center"><img src="docs/panel.png" width="880" alt="File Explorer: the icon view you see right after opening it"></p>
 
-- 🗂️ **Three views** — icons / list / grouped, with column widths, sorting and the hidden-file toggle remembered
-- 👀 **Click to preview** — images / PDF / Office / audio and video, plus Quick Look on Space
-- ✏️ **Edit in place** — text / Markdown / CSV / JSON; changes made outside the panel are caught
-- 🔍 **Find anything** — filter the current directory, search subdirectories, or search file contents
-- 🤝 **Wired into DSH** — turn a folder into a workspace or a document into a message in one click
-- 🖱️ **Drag to organise** — drag onto a folder to move, drag in from the OS to import, drag out to save
+<table>
+<tr>
+<td align="center">🗂️<br><b>Three views</b><br><sub>Icons, list or grouped — column widths, sorting and hidden files are remembered</sub></td>
+<td align="center">👀<br><b>Click to preview</b><br><sub>Images, PDF, Office, audio and video, plus a quick look with Space</sub></td>
+<td align="center">✏️<br><b>Edit in place</b><br><sub>Text / Markdown / CSV / JSON; changes made outside the panel are caught</sub></td>
+</tr>
+<tr>
+<td align="center">🔍<br><b>Find anything</b><br><sub>Filter the current folder, search subdirectories, or search file contents</sub></td>
+<td align="center">🤝<br><b>Wired into DSH</b><br><sub>A folder becomes a workspace, a document goes into the conversation</sub></td>
+<td align="center">🖱️<br><b>Drag to organise</b><br><sub>Drag onto a folder to move, drag in from the OS, drag out to save</sub></td>
+</tr>
+</table>
 
 > 💡 Most file plugins stop at “you can look at files”. This one goes one step further: once you have found the file, right-click turns it into a DSH workspace or drops it into the current conversation — no Finder detour, no copying paths.
 
