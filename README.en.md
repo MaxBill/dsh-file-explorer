@@ -27,7 +27,7 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 </div>
 
-<p align="center"><img src="docs/panel.png" width="880" alt="File Explorer: the icon view you see right after opening it"></p>
+<p align="center"><img src="docs/terminal-panel.png" width="880" alt="File Explorer: icon view with the built-in terminal docked below"></p>
 
 <table>
 <tr>
