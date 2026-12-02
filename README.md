@@ -27,7 +27,7 @@
 
 </div>
 
-<p align="center"><img src="docs/panel.png" width="880" alt="文件管理器：打开后是首页的图标视图"></p>
+<p align="center"><img src="docs/terminal-panel.png" width="880" alt="文件管理器：图标视图 + 底部内置终端"></p>
 
 <table>
 <tr>
