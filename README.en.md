@@ -207,7 +207,15 @@ Do those four things once and you know the whole plugin.
 - Writes go through DSH's `ctx.fs` (atomic write + version guard): if the file changed on disk after you opened it, the host returns **409** and the editor offers *reload* or *overwrite* — never a silent overwrite.
 - Binary extensions (zip / images / media …) have no edit button, so bytes that cannot round-trip are never written back.
 
-#### 7. Very few dependencies, still no build step
+#### 7. Left sidebar, git badges and an informative status bar
+
+- **Left sidebar** — three groups: common folders (Desktop / Documents / Downloads / Pictures / Music / Movies, only those that exist), favourites (right-click any folder to pin it) and workspaces. Drag its edge to resize (190–360, double-click resets); the width is remembered per browser.
+- **Git badges** — modified (amber), added (slate), renamed (blue), untracked (green), conflict (red), plus a grey dot on folders that contain changes (precomputed once, never a per-row scan).
+- **Live refresh** — the host /watch route also reports the repository .git/index fingerprint; when the index changes the decorations reload quietly, no folder switch needed. Big repositories adapt: 5 s → 15 s → 60 s based on how long git status took, paused while the page is hidden.
+- **Branch** — the status bar shows the branch and change count (⎇ develop · 8); hover for the repository path, click to copy the branch name.
+- **Status bar** — left: item count split into folders/files, total file size, free space on the volume; middle: selection count and size, clipboard with its source folder (click to clear), search hits and duration; right: git, current view and sort, and the ⌘K / Space hints (dismiss once and they stay gone).
+
+#### 8. Very few dependencies, still no build step
 
 - The host side is plain ESM (`lib/index.js`); the browser side is a hand-written `window.__ModuleLoader__` factory module (`lib/client.js`). **There is no bundling step** — change it, reload the page, done.
 - The only third-party front-end dependency is the terminal renderer **@xterm/xterm**; the host hands it to the page on demand instead of bundling it.
@@ -228,7 +236,7 @@ Do those four things once and you know the whole plugin.
 - **Up / home / refresh** — three toolbar buttons; `Backspace` is the same as *up*
 - **Sorting** — name / type / size / modified, folders always first; **filter** narrows the current directory as you type
 - **Hidden files** — one toggle shows or hides dot-files
-- **Status bar** — entry count, selected count and total size, clipboard contents; on the right, the current view and sort order
+- **Status bar** — left: item count split into folders/files, total file size, free space; middle: selection count and size, clipboard with its source, search hits and duration; right: git branch and change count, current view and sort, keyboard hints
 - **Memory** — hidden-file toggle, view, grouping style, right-pane mode, language, animation, column widths and last directory all persist in the browser
 
 ![Icon view](docs/icon-view.png) ![Grouped view](docs/grouped.png)
@@ -380,7 +388,7 @@ The decision is made from the request's origin: a loopback Host counts as local;
 
 **Authentication**
 
-- All **25 host routes** are registered on DSH's `connection` service (`ctx.connection.fetch.register`). Authentication, Host / Origin checks and the browser session are enforced by the host; the plugin implements no auth of its own.
+- All **30 host routes** are registered on DSH's `connection` service (`ctx.connection.fetch.register`). Authentication, Host / Origin checks and the browser session are enforced by the host; the plugin implements no auth of its own.
 
 **Writes**
 

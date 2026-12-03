@@ -1,0 +1,66 @@
+# 发布清单
+
+发布与市场数据的经验，按顺序做，避免重复踩坑。
+
+## 1. 发布前：验证产物，而不是本地
+
+```bash
+npm pack --dry-run | grep -E "package size|total files"   # 体积与文件数是否符合预期
+npm publish --registry=https://registry.npmjs.org
+# 发完必须回读，确认 tarball 里真的有该有的东西
+cd /tmp && npm pack @maxbill/dsh-file-explorer@<版本> --registry=https://registry.npmjs.org
+tar -xzf maxbill-dsh-file-explorer-<版本>.tgz && node -e "
+  const pkg=require('./package/package.json');
+  console.log(pkg.version, (pkg.files||[]).includes('vendor'), pkg.optionalDependencies);
+"
+```
+
+本地测试通过不等于发出去的包是对的：2026-12-02 的 1.2.2 就因为只测了本地，发出去才发现少了 `vendor/` 与 `lib/` 的修复。
+
+## 2. 未提交的改动，先提交再切分支
+
+**绝不能**在有未提交改动时执行 `git checkout <分支> && git reset --hard origin/<分支>`。
+1.2.2 的 `lib/` 修复与 `package.json` 改动就是这样被清掉的（vendor 二进制因为是 untracked 才活下来），结果发了一个「有二进制、没代码」的版本。
+
+规则：
+- 切分支或合并前先 `git status`，有改动就提交或 stash
+- 发布提交用 `git add <明确的路径>`，避免把无关文件带进去
+- 打完 tag 发现打错，改代码后要 `git tag -d` + 删除远端 tag 再重打；npm 已发布的版本不能覆盖，只能升版本 + `npm deprecate`
+
+## 3. 市场数据的两条链路
+
+| 数据 | 来源 | 生效条件 |
+|:--|:--|:--|
+| 网站 / 「发现」页 | `awesome-dsh-plugin.com/index.json` | PR 合并后随站点重建 |
+| **插件市场卡片**（描述、首图） | npm 包 **`dsh-plugin-catalog`**（每天约北京 14:30 重建） | 先合并 PR，再等下一次 catalog 重建 |
+
+所以改描述或首图后：
+1. 提交 PR 到 awesome-dsh-plugin（描述在 `data/plugins/MaxBill__dsh-file-explorer.yml`）
+2. 等维护者合并（习惯北京早上 ~6:50 批量合并）
+3. 等每日 catalog 重建（UTC 02:23 起跑，实际约 06:2x–06:5x UTC 发布 = 北京 14:2x–14:5x）
+4. jsdelivr 对新版本号会自动刷新，个别情况可 `https://purge.jsdelivr.net/npm/dsh-plugin-catalog/index.json`
+
+## 4. 首图：screenshots.json 最多 8 张
+
+市场的 `scripts/probe-screenshots.mjs`：
+
+```js
+const MAX_SHOTS = 8
+if (list.length > MAX_SHOTS) return { problem: '...the cap is 8' }
+```
+
+超过 8 张会让**整份声明被拒绝**，回落到空的 legacy 数据 —— 市场卡片一张图都不显示，而且不会有任何报错。
+
+- 新图要放第一位（卡片按顺序取）
+- 换首图时把被取代的旧图删掉，不要「加一张」
+- 图片 1440 宽左右即可
+
+## 5. 发布顺序
+
+1. 版本号 + 提交（develop）
+2. PR → main，合并
+3. `git tag -a v<版本>` + push
+4. `npm publish --registry=https://registry.npmjs.org`
+5. 回读 npm 上的 tarball 内容（见第 1 条）
+6. `gh release create v<版本>`
+7. 旧版本有问题：`npm deprecate @maxbill/dsh-file-explorer@<旧版> "<提示>"`

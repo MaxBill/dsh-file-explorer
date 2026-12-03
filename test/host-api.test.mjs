@@ -99,7 +99,7 @@ try {
   // Authentication is the host's job: the routes live on the connection gate,
   // so the plugin never has to parse Origin/Sec-Fetch-Site itself.
   check('the plugin injects the authenticated connection service', inject.includes('connection') && !inject.includes('webServer'), inject)
-  check('every route is registered with its methods', routes.size === 28 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST', [...routes.keys()].length)
+  check('every route is registered with its methods', routes.size === 30 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
 
   r = await call('POST', '/newfile', { path: join(SCRATCH, 'a'), name: 'one.txt' })
   check('creates a file', r.status === 200, r.body)
