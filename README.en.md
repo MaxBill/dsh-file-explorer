@@ -27,7 +27,7 @@ Browse · preview · edit · organise — and hand files straight to your agent<
 
 </div>
 
-<p align="center"><img src="docs/terminal-panel.png" width="880" alt="File Explorer: icon view with the built-in terminal docked below"></p>
+<p align="center"><img src="docs/hero-1.3.png" width="880" alt="File Explorer: left sidebar, list view, git badges, status bar and the terminal docked below"></p>
 
 <table>
 <tr>
