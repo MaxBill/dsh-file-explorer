@@ -27,7 +27,7 @@
 
 </div>
 
-<p align="center"><img src="docs/terminal-panel.png" width="880" alt="文件管理器：图标视图 + 底部内置终端"></p>
+<p align="center"><img src="docs/hero-1.3.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
 
 <table>
 <tr>
@@ -214,7 +214,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 - **分支显示** —— 状态栏显示 ⎇ develop · 8，悬停看仓库路径，点击复制分支名。
 - **信息型状态栏** —— 左：17 项 · 8 文件夹 / 9 文件、文件合计大小、所在磁盘剩余空间；中：已选数量与总大小、剪贴板（带来源目录，点击清空）、搜索命中数与时延；右：git、当前视图与排序、⌘K / 空格 快捷键提示（点一次永久隐藏）。
 
-![左侧栏与状态栏](docs/terminal-panel.png)
+![左侧栏与状态栏](docs/hero-1.3.png)
 
 *左侧栏三组入口 + 右侧状态栏（目录构成、合计、剩余空间、git 分支、快捷键提示）*
 
