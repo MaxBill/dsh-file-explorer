@@ -27,7 +27,7 @@
 
 </div>
 
-<p align="center"><img src="docs/terminal-panel.png" width="880" alt="文件管理器：图标视图 + 底部内置终端"></p>
+<p align="center"><img src="docs/hero-1.3.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
 
 <table>
 <tr>
