@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "File Explorer",
-    "description": "Browse local files inside DSH and put them to work: right-click a folder to add it as a workspace, right-click a document to attach it to the conversation — plus icon/list views, previews, draggable columns and a full context menu.",
+    "description": "File Explorer: the file workbench inside DSH — browse, preview, edit and organise files, open a terminal, and hand files to your agent (the AI assistant). One panel does it all.",
     "detail": "README.en.md"
   }
 }
