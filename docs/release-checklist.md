@@ -62,5 +62,26 @@ if (list.length > MAX_SHOTS) return { problem: '...the cap is 8' }
 3. `git tag -a v<版本>` + push
 4. `npm publish --registry=https://registry.npmjs.org`
 5. 回读 npm 上的 tarball 内容（见第 1 条）
-6. `gh release create v<版本>`
-7. 旧版本有问题：`npm deprecate @maxbill/dsh-file-explorer@<旧版> "<提示>"`
+6. gh release create v<版本> --title "v<版本> —— <主要升级描述>"（见第 6 节）
+7. 旧版本有问题：npm deprecate @maxbill/dsh-file-explorer@<旧版> "<提示>"
+8. awesome 列表：改 data/plugins/MaxBill__dsh-file-explorer.yml → node scripts/generate-readme.mjs → PR 到 awesome-dsh-plugin/awesome-dsh-plugin
+
+## 6. GitHub Release 命名规范
+
+标题统一为 **vX.X.X —— 主要升级描述**：
+
+- 前缀必须带 v（与 tag 一致），三段版本号写全
+- 分隔符用中文破折号 ——（两边各一个空格）
+- 描述不超过 15 个字，只写这一版最主要的一件事
+- 历史 release 缺描述的用 gh api -X PATCH .../releases/<id> -f name="..." 补齐
+
+| 版本 | 标题 |
+|:--|:--|
+| v1.3.1 | v1.3.1 —— 终端保活与分类筛选 |
+| v1.2.3 | v1.2.3 —— 内置 PTY 与终端空白修复 |
+| v1.2.1 | v1.2.1 —— 面板内终端与标签 |
+| v1.1.2 | v1.1.2 —— 预览时列宽修复 |
+| v1.1.1 | v1.1.1 —— 搜索、预览与拖拽 |
+| v1.0.1 | v1.0.1 —— 首个公开版本 |
+| v0.24.0 | v0.24.0 —— 改用 scoped 包名 |
+| v0.23.0 | v0.23.0 —— 打通 DSH 动作 |
