@@ -6,8 +6,8 @@
 
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
-<p><b>DeepSeek Harness 的本地文件管理器</b><br>
-浏览 · 预览 · 编辑 · 整理 —— 并把文件直接交给 agent</p>
+<p><b>文件管理器：DSH 里的文件工作台</b><br>
+文件浏览、预览、编辑、操作、开终端、把文件交给 Agent（AI 助手），一个面板全部搞定</p>
 
 <p>
 <a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=3b6cf6" alt="version"></a>

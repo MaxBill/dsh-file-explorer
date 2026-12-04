@@ -6,8 +6,8 @@
 
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
-<p><b>The local file manager for DeepSeek Harness</b><br>
-Browse · preview · edit · organise — and hand files straight to your agent</p>
+<p><b>File Explorer: the file workbench inside DSH</b><br>
+Browse, preview, edit, organise, open a terminal, and hand files to your agent — one panel does it all</p>
 
 <p>
 <a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=3b6cf6" alt="version"></a>
