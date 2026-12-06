@@ -125,6 +125,27 @@ try {
   check('permanent delete reports a missing target', again.status === 404, again.body && again.body.message)
 }
 
+{
+  // Virtual recycle bin: $R entries show their original name and location.
+  const bin = join(SCRATCH, 'fake-bin')
+  await mkdir(bin, { recursive: true })
+  const original = 'C:\\Users\\maxbill\\Documents\\报告.docx'
+  const nameBytes = Buffer.from(original + '\u0000', 'utf16le')
+  const buf = Buffer.alloc(28 + nameBytes.length)
+  buf.writeBigUInt64LE(2n, 0)
+  buf.writeBigUInt64LE(BigInt(4096), 8)
+  buf.writeBigUInt64LE(BigInt(Date.UTC(2024, 0, 2, 3, 4, 5) + 11644473600000) * 10000n, 16)
+  buf.writeUInt32LE(nameBytes.length, 24)
+  nameBytes.copy(buf, 28)
+  await writeFile(join(bin, '$IABC123.docx'), buf)
+  await writeFile(join(bin, '$RABC123.docx'), 'content')
+  const rows = await __test.listRecycleEntries([bin])
+  check('virtual recycle bin shows the original file name', rows.length === 1 && rows[0].name === '报告.docx', rows.map(function (row) { return row.name }).join(','))
+  check('virtual recycle bin keeps the original location', rows.length === 1 && rows[0].originalPath === original, rows[0] && rows[0].originalPath)
+  check('virtual recycle bin hides the $I sidecar', rows.every(function (row) { return !/^\$I/i.test(row.name) }))
+  await rm(bin, { recursive: true, force: true })
+}
+
 check('recycle bin $I metadata keeps the original path', Boolean(info) && info.originalPath === target, info && info.originalPath)
   check('recycle bin $I metadata keeps the deletion time', Boolean(info) && info.deletedAt instanceof Date && info.deletedAt.toISOString() === new Date(stamp).toISOString(), info && info.deletedAt && info.deletedAt.toISOString())
   check('recycle bin folders are recognised on demand', __test.isWindowsRecycleDir('C:\\$Recycle.Bin\\S-1-5-21-1', 'win32') === true)
