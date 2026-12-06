@@ -59,12 +59,14 @@ if (list.length > MAX_SHOTS) return { problem: '...the cap is 8' }
 
 1. 版本号 + 提交（develop）
 2. PR → main，合并
-3. `git tag -a v<版本>` + push
-4. `npm publish --registry=https://registry.npmjs.org`
-5. 回读 npm 上的 tarball 内容（见第 1 条）
-6. gh release create v<版本> --title "v<版本> —— <主要升级描述>"（见第 6 节）
-7. 旧版本有问题：npm deprecate @maxbill/dsh-file-explorer@<旧版> "<提示>"
-8. awesome 列表：改 data/plugins/MaxBill__dsh-file-explorer.yml → node scripts/generate-readme.mjs → PR 到 awesome-dsh-plugin/awesome-dsh-plugin
+3. **把 main 合回 develop**（见第 7 节，别忘）
+4. `git tag -a v<版本>` + push
+5. `npm publish --registry=https://registry.npmjs.org`
+6. 回读 npm 上的 tarball 内容（见第 1 条）
+7. gh release create v<版本> --title "v<版本> —— <主要升级描述>"（见第 6 节）
+8. 旧版本有问题：npm deprecate @maxbill/dsh-file-explorer@<旧版> "<提示>"
+9. awesome 列表：改 data/plugins/MaxBill__dsh-file-explorer.yml → node scripts/generate-readme.mjs → PR 到 awesome-dsh-plugin/awesome-dsh-plugin
+
 
 ## 6. GitHub Release 命名规范
 
@@ -85,3 +87,27 @@ if (list.length > MAX_SHOTS) return { problem: '...the cap is 8' }
 | v1.0.1 | v1.0.1 —— 首个公开版本 |
 | v0.24.0 | v0.24.0 —— 改用 scoped 包名 |
 | v0.23.0 | v0.23.0 —— 打通 DSH 动作 |
+
+## 7. 分支对齐（每次合并 PR 之后）
+
+用「Create a merge commit」合并 PR 时，main 上会多出一个合并提交，develop 没有它，
+于是 `main` 看起来领先 `develop`。**代码没有差异**，只是历史图形状不同。
+
+每次 PR 合并后立刻对齐：
+
+```sh
+git fetch origin
+git checkout develop
+git merge --ff-only origin/main
+git push origin develop
+```
+
+验证（两个都应为 0）：
+
+```sh
+git rev-list --count origin/develop..origin/main   # main 领先
+git rev-list --count origin/main..origin/develop   # develop 领先
+```
+
+替代方案：PR 合并时选 **Rebase and merge**，main 历史里就是 develop 的提交，
+不会产生合并提交，develop 永远不落后。
