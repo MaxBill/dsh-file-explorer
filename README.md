@@ -292,8 +292,10 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 
 - **切换动画** —— 滑动（默认）/ 淡入 / 缩放 / 上浮 / 回弹；原地刷新只淡入；系统「减弱动态效果」时自动关闭
 - **多语言** —— 中文 / English，默认「自动」跟随系统
-- **选项窗口** —— **更多 → 选项**，分显示 / 视图 / 分类视图 / 右侧面板 / 切换动画 / 语言，与工具栏同步
-- **关于** —— 版本、作者、构建日期、仓库，直接读 `package.json`
+- **设置中心** —— **更多 → 选项**，六组页面（通用 / 外观 / 浏览 / 预览 / 工具 / 关于）：搜索设置、三套布局预设、分组折叠、自动保存与「恢复默认」；窗口随屏幕自适应（≤720px 才重排）
+- **启动行为** —— 打开位置（上次 / 主目录 / 工作区）、恢复上次视图、恢复侧栏与面板、启动时自动打开面板
+- **版本更新** —— 检查更新、一键安装、版本历史与启动自动检查（读 npm registry）
+- **关于** —— 品牌卡、项目信息、链接与致谢，直接读 `package.json`
 
 #### 4.7 键盘快捷键
 
@@ -359,6 +361,7 @@ dsh plugin --profile desktop add @maxbill/dsh-file-explorer
 | 用默认应用打开 | ✅ `open` | ✅ `cmd /c start` | ✅ `xdg-open` |
 | 在文件管理器中显示 | ✅ `open -R` | ✅ `explorer /select,` | ✅ FileManager1（服务缺失退回打开目录） |
 | 移到废纸篓 | ✅ `~/.Trash` | ✅ 系统回收站（PowerShell，失败退回 `~/.Trash`） | ✅ freedesktop（`.trashinfo`，可还原） |
+| 回收站内浏览 / 还原 | ✅ | ✅ 解析 `$I` 元数据，显示原文件名与原位置 | ✅ 读取 `.trashinfo` |
 | 地址栏路径 | ✅ POSIX | ✅ 盘符与 UNC | ✅ POSIX |
 | 上传整个文件夹 | ✅ | ✅ | ✅ `webkitdirectory`（Chrome / Edge / Firefox；Safari 退化为选文件） |
 | 终端 | ✅ 真 PTY（内置 node-pty / python3） | ✅ ConPTY（内置 node-pty） | ✅ 真 PTY（python3） |
