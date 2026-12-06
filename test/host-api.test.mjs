@@ -109,7 +109,7 @@ try {
   buf.writeBigUInt64LE(2n, 0)                 // version 2
   buf.writeBigUInt64LE(BigInt(4096), 8)       // original size
   buf.writeBigUInt64LE(filetime, 16)          // deletion time
-  buf.writeUInt32LE(nameBytes.length, 24)     // path byte length
+  buf.writeUInt32LE(nameBytes.length / 2, 24)  // path length in UTF-16 code units
   nameBytes.copy(buf, 28)
   const metaPath = join(SCRATCH, '$IABC123.docx')
   await writeFile(metaPath, buf)
@@ -135,14 +135,16 @@ try {
   buf.writeBigUInt64LE(2n, 0)
   buf.writeBigUInt64LE(BigInt(4096), 8)
   buf.writeBigUInt64LE(BigInt(Date.UTC(2024, 0, 2, 3, 4, 5) + 11644473600000) * 10000n, 16)
-  buf.writeUInt32LE(nameBytes.length, 24)
+  buf.writeUInt32LE(nameBytes.length / 2, 24)
   nameBytes.copy(buf, 28)
   await writeFile(join(bin, '$IABC123.docx'), buf)
   await writeFile(join(bin, '$RABC123.docx'), 'content')
+  await writeFile(join(bin, 'desktop.ini'), '[.ShellClassInfo]')
   const rows = await __test.listRecycleEntries([bin])
   check('virtual recycle bin shows the original file name', rows.length === 1 && rows[0].name === '报告.docx', rows.map(function (row) { return row.name }).join(','))
   check('virtual recycle bin keeps the original location', rows.length === 1 && rows[0].originalPath === original, rows[0] && rows[0].originalPath)
-  check('virtual recycle bin hides the $I sidecar', rows.every(function (row) { return !/^\$I/i.test(row.name) }))
+  check('virtual recycle bin skips desktop.ini', rows.every(function (row) { return row.name.toLowerCase() !== 'desktop.ini' }), rows.map(function (row) { return row.name }).join(','))
+check('virtual recycle bin hides the $I sidecar', rows.every(function (row) { return !/^\$I/i.test(row.name) }))
   await rm(bin, { recursive: true, force: true })
 }
 
