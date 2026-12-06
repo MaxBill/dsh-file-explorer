@@ -114,13 +114,24 @@ try {
   const metaPath = join(SCRATCH, '$IABC123.docx')
   await writeFile(metaPath, buf)
   const info = await __test.readRecycleInfo(metaPath)
-  check('recycle bin $I metadata keeps the original path', Boolean(info) && info.originalPath === target, info && info.originalPath)
+  {
+  const target = join(SCRATCH, 'remove-me.txt')
+  await writeFile(target, 'bye')
+  const denied = await call('POST', '/remove', {}, {})
+  check('permanent delete refuses a request without confirmation', denied.status === 400, denied.body && denied.body.message)
+  const done = await call('POST', '/remove', { path: target }, { confirm: 'delete' })
+  check('permanent delete removes the file', done.status === 200 && done.body.ok === true, done.body && done.body.message)
+  const again = await call('POST', '/remove', { path: target }, { confirm: 'delete' })
+  check('permanent delete reports a missing target', again.status === 404, again.body && again.body.message)
+}
+
+check('recycle bin $I metadata keeps the original path', Boolean(info) && info.originalPath === target, info && info.originalPath)
   check('recycle bin $I metadata keeps the deletion time', Boolean(info) && info.deletedAt instanceof Date && info.deletedAt.toISOString() === new Date(stamp).toISOString(), info && info.deletedAt && info.deletedAt.toISOString())
   check('recycle bin folders are recognised on demand', __test.isWindowsRecycleDir('C:\\$Recycle.Bin\\S-1-5-21-1', 'win32') === true)
   await rm(metaPath, { force: true })
 }
 
-check('every route is registered with its methods', routes.size === 35 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+check('every route is registered with its methods', routes.size === 36 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
 
   r = await call('POST', '/newfile', { path: join(SCRATCH, 'a'), name: 'one.txt' })
   check('creates a file', r.status === 200, r.body)
