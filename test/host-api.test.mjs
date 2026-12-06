@@ -99,7 +99,28 @@ try {
   // Authentication is the host's job: the routes live on the connection gate,
   // so the plugin never has to parse Origin/Sec-Fetch-Site itself.
   check('the plugin injects the authenticated connection service', inject.includes('connection') && !inject.includes('webServer'), inject)
-  check('every route is registered with its methods', routes.size === 35 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+  // Windows recycle bin: parse the $I sidecar written next to every $R entry.
+{
+  const target = 'C:\\Users\\maxbill\\Documents\\报告.docx'
+  const nameBytes = Buffer.from(target + '\u0000', 'utf16le')
+  const stamp = Date.UTC(2024, 0, 2, 3, 4, 5)
+  const filetime = BigInt(stamp + 11644473600000) * 10000n
+  const buf = Buffer.alloc(28 + nameBytes.length)
+  buf.writeBigUInt64LE(2n, 0)                 // version 2
+  buf.writeBigUInt64LE(BigInt(4096), 8)       // original size
+  buf.writeBigUInt64LE(filetime, 16)          // deletion time
+  buf.writeUInt32LE(nameBytes.length, 24)     // path byte length
+  nameBytes.copy(buf, 28)
+  const metaPath = join(SCRATCH, '$IABC123.docx')
+  await writeFile(metaPath, buf)
+  const info = await __test.readRecycleInfo(metaPath)
+  check('recycle bin $I metadata keeps the original path', Boolean(info) && info.originalPath === target, info && info.originalPath)
+  check('recycle bin $I metadata keeps the deletion time', Boolean(info) && info.deletedAt instanceof Date && info.deletedAt.toISOString() === new Date(stamp).toISOString(), info && info.deletedAt && info.deletedAt.toISOString())
+  check('recycle bin folders are recognised on demand', __test.isWindowsRecycleDir('C:\\$Recycle.Bin\\S-1-5-21-1', 'win32') === true)
+  await rm(metaPath, { force: true })
+}
+
+check('every route is registered with its methods', routes.size === 35 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
 
   r = await call('POST', '/newfile', { path: join(SCRATCH, 'a'), name: 'one.txt' })
   check('creates a file', r.status === 200, r.body)
