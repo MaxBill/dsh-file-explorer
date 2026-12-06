@@ -288,7 +288,9 @@ Do those four things once and you know the whole plugin.
 
 - **Transition animations** — slide (default) / fade / zoom / rise / bounce; in-place refreshes only fade; automatically off when the system asks for reduced motion
 - **Languages** — Chinese / English, default *Auto* (follows the system)
-- **Options window** — **More → Options**, with display / view / grouped view / right pane / animation / language, kept in sync with the toolbar
+- **Settings centre** — **More → Options**, six groups (general / appearance / browsing / preview / tools / about): search, three layout presets, collapsible sections, auto-save and reset; the window adapts to small screens (reflows only below 720px)
+- **Startup behaviour** — open location (last / home / workspace), restore last view, restore sidebar and pane, open the panel on launch
+- **Updates** — check for updates, one-click install, version history and auto-check on launch (npm registry)
 - **About** — version, author, build date and repository, read straight from `package.json`
 
 #### 4.7 Keyboard shortcuts
@@ -355,6 +357,7 @@ Do those four things once and you know the whole plugin.
 | Open with default app | ✅ `open` | ✅ `cmd /c start` | ✅ `xdg-open` |
 | Reveal in file manager | ✅ `open -R` | ✅ `explorer /select,` | ✅ FileManager1 (falls back to opening the directory) |
 | Move to trash | ✅ `~/.Trash` | ✅ Recycle Bin via PowerShell, falling back to `~/.Trash` | ✅ freedesktop (`.trashinfo`, restorable) |
+| Browse / restore inside the trash | ✅ | ✅ parses `$I` metadata for original names and locations | ✅ reads `.trashinfo` |
 | Address bar paths | ✅ POSIX | ✅ drive letters and UNC | ✅ POSIX |
 | Upload a whole folder | ✅ | ✅ | ✅ `webkitdirectory` (Chrome / Edge / Firefox; Safari degrades to picking files) |
 | Terminal | ✅ real pty (node-pty / python3) | ✅ ConPTY (with node-pty; pipes otherwise) | ✅ real pty (node-pty / python3) |
