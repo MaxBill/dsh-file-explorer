@@ -1,6 +1,6 @@
 {
   "name": "@maxbill/dsh-file-explorer",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "文件管理器：DSH里的文件工作台——文件浏览、预览、编辑、操作、开终端、把文件交给Agent（AI 助手），一个面板全部搞定。 · File Explorer: the file workbench inside DSH — browse, preview, edit and organise files, open a terminal, and hand files to your agent (the AI assistant). One panel does it all.",
   "type": "module",
   "main": "lib/index.js",
