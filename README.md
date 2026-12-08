@@ -31,7 +31,7 @@
 
 <p align="center"><img src="docs/hero-1.3.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
 
-<h3 id="安装方式" align="center">安装方式</h3>
+<h3 id="安装方式" align="center"><img src="docs/icons/install-add.svg" width="22" height="22" alt=""> 安装方式</h3>
 
 <table>
 <tr>
@@ -48,7 +48,7 @@
 
 > 💡 多数文件插件停在「能看文件」。这个多走一步：看完文件，右键就能把它变成 DSH 工作区，或丢进当前对话 —— 中间不用开访达、不用复制路径。
 
-<h3 id="特色功能" align="center">特色功能</h3>
+<h3 id="特色功能" align="center"><img src="docs/icons/feat-views.svg" width="22" height="22" alt=""> 特色功能</h3>
 
 <table>
 <tr>
@@ -70,7 +70,7 @@
 
 > 💡 从浏览、预览、编辑，到开终端、看 Git 状态、把文件交给 Agent —— 九个常用动作都收在同一个面板里，不用在访达和 DSH 之间来回切。
 
-<h3 id="功能预览" align="center">功能预览</h3>
+<h3 id="功能预览" align="center"><img src="docs/icons/feat-preview.svg" width="22" height="22" alt=""> 功能预览</h3>
 
 <table>
 <tr>
@@ -90,7 +90,7 @@
 </tr>
 </table>
 
-<h3 id="常见问题" align="center">常见问题</h3>
+<h3 id="常见问题" align="center"><img src="docs/icons/sec-faq.svg" width="22" height="22" alt=""> 常见问题</h3>
 
 <table>
 <tr>
@@ -98,37 +98,42 @@
 <td align="center" width="50%"><b>Q：回答</b></td>
 </tr>
 <tr>
-<td align="center" width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
-<td align="center" width="50%"><b>Q：</b>安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
+<td width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
+<td width="50%"><b>Q：</b>安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
 </tr>
 <tr>
-<td align="center" width="50%"><b>A：</b>插件市场 / 索引源搜不到该插件？</td>
-<td align="center" width="50%"><b>Q：</b>请确认搜索名称是：<code>MaxBill/dsh-file-explorer</code></td>
+<td width="50%"><b>A：</b>插件市场 / 索引源搜不到该插件？</td>
+<td width="50%"><b>Q：</b>请确认搜索名称是：<code>MaxBill/dsh-file-explorer</code></td>
 </tr>
 <tr>
-<td align="center" width="50%"><b>A：</b>是否支持 Linux 系统环境？</td>
-<td align="center" width="50%"><b>Q：</b>有对 Linux 环境的适配，但尚未实机完整验收，如有使用问题可以在 Issues 反馈</td>
+<td width="50%"><b>A：</b>是否支持 Linux 系统环境？</td>
+<td width="50%"><b>Q：</b>有对 Linux 环境的适配，但尚未实机完整验收，如有使用问题可以在 Issues 反馈</td>
 </tr>
 </table>
 
-<h3 id="问题反馈" align="center">问题反馈</h3>
+<h3 id="问题反馈" align="center"><img src="docs/icons/sec-feedback.svg" width="22" height="22" alt=""> 问题反馈</h3>
 
 <table>
 <tr>
-<td align="center" width="50%"><b>项目仓库</b></td>
-<td align="center" width="50%"><a href="https://github.com/MaxBill/dsh-file-explorer">https://github.com/MaxBill/dsh-file-explorer</a></td>
-</tr>
-<tr>
-<td align="center" width="50%"><b>问题反馈</b></td>
-<td align="center" width="50%"><a href="https://github.com/MaxBill/dsh-file-explorer/issues">https://github.com/MaxBill/dsh-file-explorer/issues</a></td>
-</tr>
-<tr>
-<td align="center" width="50%"><b>提交 issue 时请附上</b></td>
-<td align="center" width="50%"><sub>系统（macOS / Windows / Linux 及版本）与浏览器版本；<br>插件版本（面板 更多 → 选项里可看）与 DSH 版本；<br>复现步骤（哪一步、点了什么、期望什么、实际什么）；<br>报错截图：能说明问题的那一帧最好</sub></td>
+<td align="center" width="50%"><img src="docs/icons/info-repo.svg" width="26" height="26" alt=""><br><b>项目仓库</b><br><a href="https://github.com/MaxBill/dsh-file-explorer">github.com/MaxBill/dsh-file-explorer</a></td>
+<td align="center" width="50%"><img src="docs/icons/info-issue.svg" width="26" height="26" alt=""><br><b>问题反馈</b><br><a href="https://github.com/MaxBill/dsh-file-explorer/issues">github.com/MaxBill/dsh-file-explorer/issues</a></td>
 </tr>
 </table>
 
-<h3 id="免责声明" align="center">免责声明</h3>
+<p align="center"><b>提交 issue 时请附上</b></p>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本</sub></td>
+<td align="center" width="50%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
+<td align="center" width="50%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
+</tr>
+</table>
+
+<h3 id="免责声明" align="center"><img src="docs/icons/sec-legal.svg" width="22" height="22" alt=""> 免责声明</h3>
 
 1. 本项目是社区开源项目，与 DeepSeek / DeepSeek Harness 官方无隶属、合作或背书关系；文中涉及的产品名称与商标归其各自所有者所有。
 2. 本插件按「现状」提供，不附带任何明示或暗示的担保；使用本插件的风险由使用者自行承担，对于因使用或无法使用本插件所造成的任何直接或间接损失，作者不承担责任。
