@@ -12,7 +12,7 @@
 <p>
 <a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=5b8def" alt="version"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-94a3b8?style=flat-square" alt="license"></a>
-<img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-94a3b8?style=flat-square" alt="platform">
+<img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-94a3b8?style=flat-square" alt="platform">
 <a href="https://github.com/MaxBill/dsh-file-explorer"><img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-8b5cf6?style=flat-square" alt="dsh"></a>
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
 <a href="https://github.com/MaxBill/dsh-file-explorer/stargazers"><img src="https://img.shields.io/github/stars/MaxBill/dsh-file-explorer?style=flat-square&label=GitHub%20stars&color=0ea5e9" alt="stars"></a>
