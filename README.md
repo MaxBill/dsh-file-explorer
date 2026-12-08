@@ -10,16 +10,18 @@
 文件浏览、预览、编辑、操作、开终端、把文件交给 Agent（AI 助手），一个面板全部搞定</p>
 
 <p>
-<a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=3b6cf6" alt="version"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="license"></a>
-<a href="#六平台支持"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey?style=flat-square" alt="platform"></a>
-<a href="https://github.com/MaxBill/dsh-file-explorer"><img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1?style=flat-square" alt="dsh"></a>
-<img src="https://img.shields.io/badge/node-%E2%89%A5%2020-339933?style=flat-square" alt="node">
+<a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=5b8def" alt="version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-94a3b8?style=flat-square" alt="license"></a>
+<img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-94a3b8?style=flat-square" alt="platform">
+<a href="https://github.com/MaxBill/dsh-file-explorer"><img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-8b5cf6?style=flat-square" alt="dsh"></a>
+<img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
+<a href="https://github.com/MaxBill/dsh-file-explorer/stargazers"><img src="https://img.shields.io/github/stars/MaxBill/dsh-file-explorer?style=flat-square&label=GitHub%20stars&color=0ea5e9" alt="stars"></a>
+<a href="https://github.com/MaxBill/dsh-file-explorer/commits"><img src="https://img.shields.io/github/last-commit/MaxBill/dsh-file-explorer?style=flat-square&label=last%20commit&color=f59e0b" alt="last commit"></a>
 </p>
 
 <p>
-<a href="#二安装与卸载">安装</a> ·
-<a href="#三特色功能">特色</a> ·
+<a href="#安装方式">安装</a> ·
+<a href="#特色功能">特色</a> ·
 <a href="#四全部功能列表">功能</a> ·
 <a href="#五可预览的文件类型">预览类型</a> ·
 <a href="#八常见问题faq">FAQ</a>
@@ -29,20 +31,44 @@
 
 <p align="center"><img src="docs/hero-1.3.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
 
+<h3 id="安装方式" align="center">安装方式</h3>
+
 <table>
 <tr>
-<td align="center">🗂️<br><b>三种视图</b><br><sub>图标 / 列表 / 分类三种排布，列宽、排序与隐藏文件都记得住</sub></td>
-<td align="center">👀<br><b>点开就预览</b><br><sub>图片、PDF、Office、音视频都能直接看，空格还能快速预览</sub></td>
-<td align="center">✏️<br><b>就地编辑</b><br><sub>文本 / Markdown / CSV / JSON 小改一下，外部改动会先拦下</sub></td>
+<td align="center"><img src="docs/icons/install-add.svg" width="30" height="30" alt=""><br><b>DSH 添加插件</b><br><sub>设置 → 插件 → 添加插件，输入 <code>@maxbill/dsh-file-explorer</code></sub></td>
+<td align="center"><img src="docs/icons/install-market.svg" width="30" height="30" alt=""><br><b>插件市场</b><br><sub>在 dshmarket 里搜索 <code>MaxBill/dsh-file-explorer</code></sub></td>
+<td align="center"><img src="docs/icons/install-cli.svg" width="30" height="30" alt=""><br><b>命令行</b><br><sub><code>dsh plugin --profile desktop add @maxbill/dsh-file-explorer</code></sub></td>
 </tr>
 <tr>
-<td align="center">🔍<br><b>找得到</b><br><sub>当前目录筛选、递归子目录，还能按文件内容搜索并高亮</sub></td>
-<td align="center">🤝<br><b>与 DSH 打通</b><br><sub>文件夹一键变工作区，文档一键进当前对话，省掉访达</sub></td>
-<td align="center">🖱️<br><b>拖拽即整理</b><br><sub>拖到文件夹移动、从系统拖入导入、拖出窗口保存原文件</sub></td>
+<td align="center"><img src="docs/icons/install-github.svg" width="30" height="30" alt=""><br><b>GitHub 源</b><br><sub><code>dsh plugin --profile desktop add github:MaxBill/dsh-file-explorer</code></sub></td>
+<td align="center"><img src="docs/icons/install-catalog.svg" width="30" height="30" alt=""><br><b>插件索引源</b><br><sub>添加索引源 <code>https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json</code>，再到「发现」搜索 <code>MaxBill/dsh-file-explorer</code></sub></td>
+<td align="center"><img src="docs/icons/install-chat.svg" width="30" height="30" alt=""><br><b>会话指令</b><br><sub>对 DSH 说：帮我安装插件：<code>https://github.com/MaxBill/dsh-file-explorer</code></sub></td>
 </tr>
 </table>
 
 > 💡 多数文件插件停在「能看文件」。这个多走一步：看完文件，右键就能把它变成 DSH 工作区，或丢进当前对话 —— 中间不用开访达、不用复制路径。
+
+<h3 id="特色功能" align="center">特色功能</h3>
+
+<table>
+<tr>
+<td align="center"><img src="docs/icons/feat-views.svg" width="30" height="30" alt=""><br><b>三种视图</b><br><sub>图标 / 列表 / 分类三种排布，列宽、排序与隐藏文件都记得住</sub></td>
+<td align="center"><img src="docs/icons/feat-preview.svg" width="30" height="30" alt=""><br><b>点开就预览</b><br><sub>图片、PDF、Office、音视频都能直接看，空格还能快速预览</sub></td>
+<td align="center"><img src="docs/icons/feat-edit.svg" width="30" height="30" alt=""><br><b>就地编辑</b><br><sub>文本 / Markdown / CSV / JSON 小改一下，外部改动会先拦下</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/icons/feat-search.svg" width="30" height="30" alt=""><br><b>找得到</b><br><sub>当前目录筛选、递归子目录，还能按文件内容搜索并高亮</sub></td>
+<td align="center"><img src="docs/icons/feat-dsh.svg" width="30" height="30" alt=""><br><b>与 DSH 打通</b><br><sub>文件夹右键变工作区，文件拖进对话即成为 @ 引用或附件；打开目录就能直接交给 Agent，省掉访达和复制路径</sub></td>
+<td align="center"><img src="docs/icons/feat-keys.svg" width="30" height="30" alt=""><br><b>快捷键顺手</b><br><sub>空格预览、F2 重命名、⌘L 地址栏、⌘C / ⌘V 复制粘贴，数字键 1 / 2 / 3 切换视图</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/icons/feat-terminal.svg" width="30" height="30" alt=""><br><b>内置终端</b><br><sub>面板底部直接开终端，支持多标签、会话保活，不用来回切窗口</sub></td>
+<td align="center"><img src="docs/icons/feat-git.svg" width="30" height="30" alt=""><br><b>Git 状态角标</b><br><sub>修改 / 新增 / 删除状态直接标在文件名旁，文件夹也能看到改动</sub></td>
+<td align="center"><img src="docs/icons/feat-trash.svg" width="30" height="30" alt=""><br><b>回收站</b><br><sub>删除先进系统回收站，可浏览、还原或彻底清空，误删不慌</sub></td>
+</tr>
+</table>
+
+> 💡 从浏览、预览、编辑，到开终端、看 Git 状态、把文件交给 Agent —— 九个常用动作都收在同一个面板里，不用在访达和 DSH 之间来回切。
 
 **30 秒装上**
 
