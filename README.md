@@ -4,8 +4,6 @@
 
 <h1>文件管理器</h1>
 
-<p><sub>dsh-file-explorer</sub></p>
-
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
 <p><b>文件管理器：DSH 里的文件工作台</b><br>
@@ -24,7 +22,8 @@
 <a href="#特色功能">特色功能</a> ·
 <a href="#功能预览">功能预览</a> ·
 <a href="#常见问题">常见问题</a> ·
-<a href="#问题反馈">问题反馈</a>
+<a href="#问题反馈">问题反馈</a> ·
+<a href="#免责声明">免责声明</a>
 </p>
 
 </div>
