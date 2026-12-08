@@ -24,7 +24,7 @@
 <a href="#特色功能">特色功能</a> ·
 <a href="#功能预览">功能预览</a> ·
 <a href="#常见问题">常见问题</a> ·
-<a href="https://github.com/MaxBill/dsh-file-explorer/issues/new">问题反馈</a>
+<a href="#问题反馈">问题反馈</a>
 </p>
 
 </div>
@@ -108,5 +108,22 @@
 <tr>
 <td align="center" width="50%"><b>A：</b>是否支持 Linux 系统环境？</td>
 <td align="center" width="50%"><b>Q：</b>有对 Linux 环境的适配，但尚未实机完整验收，如有使用问题可以在 Issues 反馈</td>
+</tr>
+</table>
+
+<h3 id="问题反馈" align="center">问题反馈</h3>
+
+<table>
+<tr>
+<td align="center" width="50%"><b>项目仓库</b></td>
+<td align="center" width="50%"><a href="https://github.com/MaxBill/dsh-file-explorer">https://github.com/MaxBill/dsh-file-explorer</a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>问题反馈</b></td>
+<td align="center" width="50%"><a href="https://github.com/MaxBill/dsh-file-explorer/issues">https://github.com/MaxBill/dsh-file-explorer/issues</a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>提交 issue 时请附上</b></td>
+<td align="center" width="50%"><sub>系统（macOS / Windows / Linux 及版本）与浏览器版本；<br>插件版本（面板 更多 → 选项里可看）与 DSH 版本；<br>复现步骤（哪一步、点了什么、期望什么、实际什么）；<br>报错截图：能说明问题的那一帧最好</sub></td>
 </tr>
 </table>
