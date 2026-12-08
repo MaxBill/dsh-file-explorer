@@ -112,21 +112,19 @@
 
 <h3 id="问题反馈" align="center">问题反馈</h3>
 
-<table width="100%">
+<table>
 <tr>
-<td align="center" width="50%"><img src="docs/icons/info-repo.svg" width="26" height="26" alt=""><br><b>项目仓库</b><br><a href="https://github.com/MaxBill/dsh-file-explorer">https://github.com/MaxBill/dsh-file-explorer</a><br><sub>源码、文档、Release 与更新记录</sub></td>
-<td align="center" width="50%"><img src="docs/icons/info-issue.svg" width="26" height="26" alt=""><br><b>问题反馈</b><br><a href="https://github.com/MaxBill/dsh-file-explorer/issues">https://github.com/MaxBill/dsh-file-explorer/issues</a><br><sub>提交 Bug、功能建议或使用问题</sub></td>
+<td colspan="2" align="center" valign="top"><img src="docs/icons/info-repo.svg" width="26" height="26" alt=""><br><b>项目仓库</b><br><a href="https://github.com/MaxBill/dsh-file-explorer">github.com/MaxBill/dsh-file-explorer</a><br><sub>源码、文档、Release 与更新记录</sub></td>
+<td colspan="2" align="center" valign="top"><img src="docs/icons/info-issue.svg" width="26" height="26" alt=""><br><b>问题反馈</b><br><a href="https://github.com/MaxBill/dsh-file-explorer/issues">github.com/MaxBill/dsh-file-explorer/issues</a><br><sub>提交 Bug、功能建议或使用问题</sub></td>
 </tr>
-</table>
-
-<p align="center"><b>提交 issue 时请附上</b></p>
-
-<table width="100%">
 <tr>
-<td align="center" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.3 / DSH 1.x</sub></td>
-<td align="center" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
-<td align="center" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
+<td colspan="4" align="center"><b>提交 issue 时请附上</b></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.3 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>
 </table>
 
