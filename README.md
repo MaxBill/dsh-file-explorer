@@ -94,19 +94,15 @@
 
 <table>
 <tr>
-<td align="center" width="50%"><b>问题</b></td>
-<td align="center" width="50%"><b>回答</b></td>
+<td align="center" width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
+<td align="center" width="50%"><b>Q：</b>安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
 </tr>
 <tr>
-<td align="center" width="50%">为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
-<td align="center" width="50%">安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
+<td align="center" width="50%"><b>A：</b>插件市场 / 索引源搜不到该插件？</td>
+<td align="center" width="50%"><b>Q：</b>请确认搜索名称是：<code>MaxBill/dsh-file-explorer</code></td>
 </tr>
 <tr>
-<td align="center" width="50%">插件市场 / 索引源搜不到该插件？</td>
-<td align="center" width="50%">请确认搜索名称是：<code>MaxBill/dsh-file-explorer</code></td>
-</tr>
-<tr>
-<td align="center" width="50%">是否支持 Linux 系统环境？</td>
-<td align="center" width="50%">有对 Linux 环境的适配，但尚未实机完整验收，如有使用问题可以在 Issues 反馈</td>
+<td align="center" width="50%"><b>A：</b>是否支持 Linux 系统环境？</td>
+<td align="center" width="50%"><b>Q：</b>有对 Linux 环境的适配，但尚未实机完整验收，如有使用问题可以在 Issues 反馈</td>
 </tr>
 </table>
