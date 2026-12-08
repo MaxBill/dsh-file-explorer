@@ -10,13 +10,11 @@
 文件浏览、预览、编辑、操作、开终端、把文件交给 Agent（AI 助手），一个面板全部搞定</p>
 
 <p>
-<a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=5b8def" alt="version"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-94a3b8?style=flat-square" alt="license"></a>
-<img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-94a3b8?style=flat-square" alt="platform">
+<a href="https://www.npmjs.com/package/@maxbill/dsh-file-explorer"><img src="https://img.shields.io/npm/v/@maxbill/dsh-file-explorer?style=flat-square&label=version&color=3b6cf6" alt="version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14b8a6?style=flat-square" alt="license"></a>
+<img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-6366f1?style=flat-square" alt="platform">
 <a href="https://github.com/MaxBill/dsh-file-explorer"><img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-8b5cf6?style=flat-square" alt="dsh"></a>
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
-<a href="https://github.com/MaxBill/dsh-file-explorer/stargazers"><img src="https://img.shields.io/github/stars/MaxBill/dsh-file-explorer?style=flat-square&label=GitHub%20stars&color=0ea5e9" alt="stars"></a>
-<a href="https://github.com/MaxBill/dsh-file-explorer/commits"><img src="https://img.shields.io/github/last-commit/MaxBill/dsh-file-explorer?style=flat-square&label=last%20commit&color=f59e0b" alt="last commit"></a>
 </p>
 
 <p>
