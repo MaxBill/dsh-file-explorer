@@ -22,7 +22,7 @@
 <p>
 <a href="#安装方式">安装方式</a> ·
 <a href="#特色功能">特色功能</a> ·
-<a href="#特色功能">功能预览</a> ·
+<a href="#功能预览">功能预览</a> ·
 <a href="https://github.com/MaxBill/dsh-file-explorer/issues">常见问题</a> ·
 <a href="https://github.com/MaxBill/dsh-file-explorer/issues/new">问题反馈</a>
 </p>
@@ -70,3 +70,22 @@
 
 > 💡 从浏览、预览、编辑，到开终端、看 Git 状态、把文件交给 Agent —— 九个常用动作都收在同一个面板里，不用在访达和 DSH 之间来回切。
 
+<h3 id="功能预览" align="center">功能预览</h3>
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="三种视图"><br><sub>三种视图</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="点开就预览"><br><sub>点开就预览</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="就地编辑"><br><sub>就地编辑</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="找得到"><br><sub>找得到</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="与 DSH 打通"><br><sub>与 DSH 打通</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="快捷键顺手"><br><sub>快捷键顺手</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="内置终端"><br><sub>内置终端</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Git 状态角标"><br><sub>Git 状态角标</sub></td>
+<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="回收站"><br><sub>回收站</sub></td>
+</tr>
+</table>
