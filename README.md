@@ -93,8 +93,8 @@
 
 <table>
 <tr>
-<td align="center" width="50%"><b>A：问题</b></td>
-<td align="center" width="50%"><b>Q：回答</b></td>
+<td align="center" width="50%"><b>问题</b></td>
+<td align="center" width="50%"><b>回答</b></td>
 </tr>
 <tr>
 <td width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
