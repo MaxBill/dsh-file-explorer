@@ -70,6 +70,3 @@
 
 > 💡 从浏览、预览、编辑，到开终端、看 Git 状态、把文件交给 Agent —— 九个常用动作都收在同一个面板里，不用在访达和 DSH 之间来回切。
 
-**30 秒装上**
-
-`dsh plugin --profile desktop add @maxbill/dsh-file-explorer`
