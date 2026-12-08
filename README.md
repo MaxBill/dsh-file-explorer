@@ -2,7 +2,9 @@
 
 <img src="icon.svg" width="96" alt="文件管理器图标">
 
-<h2>文件管理器 · dsh-file-explorer</h2>
+<h1>文件管理器</h1>
+
+<p><sub>dsh-file-explorer</sub></p>
 
 <p><a href="README.md">简体中文</a> | <a href="README.en.md">English</a></p>
 
