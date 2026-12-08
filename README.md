@@ -20,11 +20,11 @@
 </p>
 
 <p>
-<a href="#安装方式">安装</a> ·
-<a href="#特色功能">特色</a> ·
-<a href="#四全部功能列表">功能</a> ·
-<a href="#五可预览的文件类型">预览类型</a> ·
-<a href="#八常见问题faq">FAQ</a>
+<a href="#安装方式">安装方式</a> ·
+<a href="#特色功能">特色功能</a> ·
+<a href="#特色功能">功能预览</a> ·
+<a href="https://github.com/MaxBill/dsh-file-explorer/issues">常见问题</a> ·
+<a href="https://github.com/MaxBill/dsh-file-explorer/issues/new">问题反馈</a>
 </p>
 
 </div>
