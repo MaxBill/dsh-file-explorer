@@ -112,25 +112,17 @@
 
 <h3 id="问题反馈" align="center"><img src="docs/icons/sec-feedback.svg" width="22" height="22" alt=""> 问题反馈</h3>
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/icons/info-repo.svg" width="26" height="26" alt=""><br><b>项目仓库</b><br><a href="https://github.com/MaxBill/dsh-file-explorer">github.com/MaxBill/dsh-file-explorer</a></td>
-<td align="center" width="50%"><img src="docs/icons/info-issue.svg" width="26" height="26" alt=""><br><b>问题反馈</b><br><a href="https://github.com/MaxBill/dsh-file-explorer/issues">github.com/MaxBill/dsh-file-explorer/issues</a></td>
-</tr>
-</table>
+| <img src="docs/icons/info-repo.svg" width="24" height="24" alt=""> **项目仓库** | <img src="docs/icons/info-issue.svg" width="24" height="24" alt=""> **问题反馈** |
+|:--:|:--:|
+| [github.com/MaxBill/dsh-file-explorer](https://github.com/MaxBill/dsh-file-explorer) | [github.com/MaxBill/dsh-file-explorer/issues](https://github.com/MaxBill/dsh-file-explorer/issues) |
 
 <p align="center"><b>提交 issue 时请附上</b></p>
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本</sub></td>
-<td align="center" width="50%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
-<td align="center" width="50%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
-</tr>
-</table>
+| <img src="docs/icons/info-system.svg" width="24" height="24" alt=""> **系统与浏览器** | <img src="docs/icons/info-version.svg" width="24" height="24" alt=""> **版本信息** |
+|:--:|:--:|
+| macOS / Windows / Linux 及版本、浏览器版本 | 插件版本（更多 → 选项）与 DSH 版本 |
+| <img src="docs/icons/info-steps.svg" width="24" height="24" alt=""> **复现步骤** | <img src="docs/icons/info-shot.svg" width="24" height="24" alt=""> **报错截图** |
+| 哪一步、点了什么、期望什么、实际什么 | 能说明问题的那一帧最好 |
 
 <h3 id="免责声明" align="center"><img src="docs/icons/sec-legal.svg" width="22" height="22" alt=""> 免责声明</h3>
 
