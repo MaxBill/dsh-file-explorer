@@ -122,7 +122,7 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.3 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.4 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>
