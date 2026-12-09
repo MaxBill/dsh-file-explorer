@@ -130,8 +130,8 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 
 <h3 id="disclaimer" align="center">Disclaimer</h3>
 
-1. This project is a community open-source project. It is not affiliated with, partnered with, or endorsed by DeepSeek / DeepSeek Harness; all product names and trademarks belong to their respective owners.
-2. This plugin is provided "as is", without any express or implied warranty. You use it at your own risk, and the author is not liable for any direct or indirect loss caused by using or being unable to use it.
-3. This plugin can delete, move and overwrite files, and a delete may be irreversible. Back up important data before use; the author is not liable for any data loss or damage caused by this plugin.
-4. This project is released under the Apache-2.0 license, and the warranty and liability limitations in that license also apply.
-5. You must comply with the laws of your country or region and the terms of the systems you use, and must not use this plugin for any unlawful purpose.
+1. This is a community open-source project. It is not affiliated with, endorsed by, or partnered with DeepSeek / DeepSeek Harness, and all product names and trademarks belong to their respective owners.
+2. The plugin is provided free of charge as open source. I do my best to keep it stable in common environments, but cannot promise it fits every system or configuration — please try it in a test folder first.
+3. It can delete, move and overwrite files, and some deletions are irreversible. Please back up important data before use; to the extent permitted by law, the author accepts no liability for any data loss or damage arising from its use.
+4. Released under the Apache-2.0 license; its warranty and liability limitations apply.
+5. Please comply with the laws of your region and the terms of the systems you use, and do not use the plugin for unlawful purposes.
