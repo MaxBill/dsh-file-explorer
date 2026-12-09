@@ -28,7 +28,7 @@
 
 </div>
 
-<p align="center"><img src="docs/hero-1.3.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
+<p align="center"><img src="docs/screenshots/IMG_DSH_FILE_00.png" width="880" alt="文件管理器：左侧栏 + 列表视图 + git 角标 + 信息型状态栏 + 底部终端"></p>
 
 <h3 id="安装方式" align="center">安装方式</h3>
 
@@ -73,19 +73,19 @@
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="三种视图"><br><sub>三种视图</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="点开就预览"><br><sub>点开就预览</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="就地编辑"><br><sub>就地编辑</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_01.png" width="100%" alt="三种视图"><br><sub>三种视图</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_02.png" width="100%" alt="点开就预览"><br><sub>点开就预览</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_03.png" width="100%" alt="就地编辑"><br><sub>就地编辑</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="找得到"><br><sub>找得到</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="与 DSH 打通"><br><sub>与 DSH 打通</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="快捷键顺手"><br><sub>快捷键顺手</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_04.png" width="100%" alt="找得到"><br><sub>找得到</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_05.png" width="100%" alt="与 DSH 打通"><br><sub>与 DSH 打通</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_06.png" width="100%" alt="快捷键顺手"><br><sub>快捷键顺手</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="内置终端"><br><sub>内置终端</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Git 状态角标"><br><sub>Git 状态角标</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="回收站"><br><sub>回收站</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_07.png" width="100%" alt="内置终端"><br><sub>内置终端</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_08.png" width="100%" alt="Git 状态角标"><br><sub>Git 状态角标</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_09.png" width="100%" alt="回收站"><br><sub>回收站</sub></td>
 </tr>
 </table>
 

@@ -28,7 +28,7 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 
 </div>
 
-<p align="center"><img src="docs/hero-1.3.png" width="880" alt="File Explorer: sidebar, list view, git badges, info status bar and docked terminal"></p>
+<p align="center"><img src="docs/screenshots/IMG_DSH_FILE_00.png" width="880" alt="File Explorer: sidebar, list view, git badges, info status bar and docked terminal"></p>
 
 <h3 id="install" align="center">Install</h3>
 
@@ -73,19 +73,19 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Three views"><br><sub>Three views</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Preview instantly"><br><sub>Preview instantly</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Edit in place"><br><sub>Edit in place</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_01.png" width="100%" alt="Three views"><br><sub>Three views</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_02.png" width="100%" alt="Preview instantly"><br><sub>Preview instantly</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_03.png" width="100%" alt="Edit in place"><br><sub>Edit in place</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Find anything"><br><sub>Find anything</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="DSH integration"><br><sub>DSH integration</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Shortcuts"><br><sub>Shortcuts</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_04.png" width="100%" alt="Find anything"><br><sub>Find anything</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_05.png" width="100%" alt="DSH integration"><br><sub>DSH integration</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_06.png" width="100%" alt="Shortcuts"><br><sub>Shortcuts</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Built-in terminal"><br><sub>Built-in terminal</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Git badges"><br><sub>Git badges</sub></td>
-<td align="center" width="33%"><img src="docs/hero-1.3.png" width="100%" alt="Trash"><br><sub>Trash</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_07.png" width="100%" alt="Built-in terminal"><br><sub>Built-in terminal</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_08.png" width="100%" alt="Git badges"><br><sub>Git badges</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/IMG_DSH_FILE_09.png" width="100%" alt="Trash"><br><sub>Trash</sub></td>
 </tr>
 </table>
 
