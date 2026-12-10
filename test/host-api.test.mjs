@@ -154,7 +154,7 @@ check('recycle bin $I metadata keeps the original path', Boolean(info) && info.o
   await rm(metaPath, { force: true })
 }
 
-check('every route is registered with its methods', routes.size === 36 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+check('every route is registered with its methods', routes.size === 37 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
 
   r = await call('POST', '/newfile', { path: join(SCRATCH, 'a'), name: 'one.txt' })
   check('creates a file', r.status === 200, r.body)

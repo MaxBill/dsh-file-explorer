@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "File Explorer",
-    "description": "File Explorer: the file workbench inside DSH — browse, preview, edit and organise files, open a terminal, and hand files to your agent (the AI assistant). One panel does it all.",
+    "description": "File Explorer: the file workbench inside DSH — browse, preview, edit and organise files, open a terminal, and hand files to your agent. One panel does it all.",
     "detail": "README.en.md"
   }
 }
