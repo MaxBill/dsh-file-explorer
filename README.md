@@ -32,6 +32,9 @@
 
 <p align="center"><img src="docs/screenshots/IMG_DSH_FILE_HOME_01.png" width="880" alt="文件管理器：分类视图，按文件类型分组并显示每组占比与大小"></p>
 
+<p align="center"><img src="docs/screenshots/IMG_DSH_FILE_HOME_02.png" width="880" alt="文件管理器：玻璃质感界面，透出桌面壁纸的蓝紫光晕与分类视图"></p>
+
+
 <h3 id="安装方式" align="center">安装方式</h3>
 
 <table>
@@ -124,7 +127,7 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.6 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.7 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>
