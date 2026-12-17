@@ -57,7 +57,7 @@
 <table>
 <tr>
 <td align="center" width="33%"><img src="docs/icons/feat-views.svg" width="30" height="30" alt=""><br><b>三种视图</b><br><sub>图标 / 列表 / 分类三种排布，列宽、排序与隐藏文件都记得住</sub></td>
-<td align="center" width="33%"><img src="docs/icons/feat-preview.svg" width="30" height="30" alt=""><br><b>点开就预览</b><br><sub>图片 / PDF / Office / 音视频直接看，空格快速预览</sub></td>
+<td align="center" width="33%"><img src="docs/icons/feat-preview.svg" width="30" height="30" alt=""><br><b>点开就预览</b><br><sub>图片 / PDF / Office（含旧版 .xls / .doc）/ 音视频直接看，空格快速预览</sub></td>
 <td align="center" width="33%"><img src="docs/icons/feat-edit.svg" width="30" height="30" alt=""><br><b>就地编辑</b><br><sub>文本 / Markdown / CSV / JSON 小改一下，外部改动会先拦下</sub></td>
 </tr>
 <tr>
@@ -127,7 +127,7 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.7 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.8 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>

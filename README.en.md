@@ -57,7 +57,7 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 <table>
 <tr>
 <td align="center" width="33%"><img src="docs/icons/feat-views.svg" width="30" height="30" alt=""><br><b>Three views</b><br><sub>Icons / list / grouped layouts; column widths, sorting and hidden files are remembered</sub></td>
-<td align="center" width="33%"><img src="docs/icons/feat-preview.svg" width="30" height="30" alt=""><br><b>Preview instantly</b><br><sub>Images / PDF / Office / audio and video, plus Space for quick look</sub></td>
+<td align="center" width="33%"><img src="docs/icons/feat-preview.svg" width="30" height="30" alt=""><br><b>Preview instantly</b><br><sub>Images / PDF / Office (including legacy .xls / .doc) / audio and video, plus Space for quick look</sub></td>
 <td align="center" width="33%"><img src="docs/icons/feat-edit.svg" width="30" height="30" alt=""><br><b>Edit in place</b><br><sub>Small tweaks to text / Markdown / CSV / JSON; external changes are caught first</sub></td>
 </tr>
 <tr>
@@ -127,7 +127,7 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>System and browser</b><br><sub>macOS / Windows / Linux version and browser version<br>e.g. macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.7 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.8 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>Steps to reproduce</b><br><sub>Which step, what you clicked, what you expected, what happened</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>Screenshot</b><br><sub>The frame that best shows the problem</sub></td>
 </tr>

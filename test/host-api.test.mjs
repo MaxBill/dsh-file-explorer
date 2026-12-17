@@ -96,6 +96,13 @@ try {
   r = await call('GET', '/document', { path: join(SCRATCH, 'seed.txt') })
   check('document refuses a file that is not a Word document', r.status === 415, r.body)
 
+  await writeFile(join(SCRATCH, 'legacy.xls'), await readFile(new URL('./fixtures/legacy-sample.xls', import.meta.url)))
+  await writeFile(join(SCRATCH, 'legacy.doc'), await readFile(new URL('./fixtures/legacy-sample.doc', import.meta.url)))
+  r = await call('GET', '/sheet', { path: join(SCRATCH, 'legacy.xls') })
+  check('reads a legacy .xls as sheets', r.status === 200 && r.body.sheets?.length === 2 && r.body.sheets[0].name === '测试表' && r.body.sheets[0].rows?.[1]?.[0] === '苹果' && r.body.sheets[0].rows?.[1]?.[1] === '3' && r.body.sheets[1].name === '第二页', r.body)
+  r = await call('GET', '/document', { path: join(SCRATCH, 'legacy.doc') })
+  check('reads a legacy .doc as document blocks', r.status === 200 && r.body.blocks?.map(block => block.text).join(' | ') === '测试 Word 旧格式 | 这是第二段。', r.body)
+
   // Authentication is the host's job: the routes live on the connection gate,
   // so the plugin never has to parse Origin/Sec-Fetch-Site itself.
   check('the plugin injects the authenticated connection service', inject.includes('connection') && !inject.includes('webServer'), inject)
@@ -155,6 +162,17 @@ check('recycle bin $I metadata keeps the original path', Boolean(info) && info.o
 }
 
 check('every route is registered with its methods', routes.size === 39 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+
+{
+  const sample = 'ls /Users/maxbill/数据/工作数据'
+  const bytes = []
+  for (const byte of Buffer.from(sample, 'utf8')) {
+    if (byte >= 0x80) bytes.push(0x83, byte ^ 0x20)
+    else bytes.push(byte)
+  }
+  check('zsh metafied history decodes Chinese commands', __test.decodeZshHistoryBuffer(Buffer.from(bytes)) === sample, __test.decodeZshHistoryBuffer(Buffer.from(bytes)))
+  check('plain UTF-8 zsh history is left intact', __test.decodeZshHistoryBuffer(Buffer.from('ls 文档', 'utf8')) === 'ls 文档')
+}
 
   r = await call('POST', '/newfile', { path: join(SCRATCH, 'a'), name: 'one.txt' })
   check('creates a file', r.status === 200, r.body)
@@ -276,6 +294,8 @@ check('every route is registered with its methods', routes.size === 39 && routes
   check('win32 refuses names with reserved characters (400)', r.status === 400, r.body)
   __setPlatform(null)
 
+  const legacyBlocks = __test.legacyDocumentBlocks('栏目\t状态\n测试栏目\t启用\n\n后续段落')
+  check('groups legacy .doc tab tables into a table block', legacyBlocks.length === 2 && legacyBlocks[0].type === 'table' && legacyBlocks[0].rows?.[1]?.[0] === '测试栏目' && legacyBlocks[1].text === '后续段落', legacyBlocks)
   r = await call('GET', '/git', { path: SCRATCH })
   check('git route answers for a plain folder', r.status === 200 && r.body.repo === null, r.body)
 
