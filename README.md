@@ -102,8 +102,8 @@
 <td align="center" width="50%"><b>回答</b></td>
 </tr>
 <tr>
-<td width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
-<td width="50%"><b>Q：</b>安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
+<td width="50%"><b>A：</b>打不开 DSH 工作区、其他盘符或 <code>/etc</code>、<code>/tmp</code> 等目录？</td>
+<td width="50%"><b>Q：</b>默认访问主目录 + DSH 已登记的工作区（另含回收站）；到「设置 → 启动与恢复 → 插件启动设置」切到「增强」即可访问系统权限内的全部目录，重新打开文件管理器生效</td>
 </tr>
 <tr>
 <td width="50%"><b>A：</b>插件市场 / 索引源搜不到该插件？</td>
@@ -127,7 +127,7 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.8 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.9 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>

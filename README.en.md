@@ -102,8 +102,8 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 <td align="center" width="50%"><b>Answer</b></td>
 </tr>
 <tr>
-<td width="50%"><b>A:</b> Why can I only browse my home folder, and not <code>/etc</code> or <code>/tmp</code>?</td>
-<td width="50%"><b>Q:</b> Safety boundary: the browse root is fixed to <code>$HOME</code>; requests outside it fail with a read error</td>
+<td width="50%"><b>A:</b> Can’t open a DSH workspace, another drive, or folders such as <code>/etc</code> or <code>/tmp</code>?</td>
+<td width="50%"><b>Q:</b> By default you can browse your home folder + workspaces registered in DSH (plus Trash). Go to Settings → Startup → Plugin startup settings and switch to “Enhanced” to reach every folder the OS allows; reopen File Explorer to apply</td>
 </tr>
 <tr>
 <td width="50%"><b>A:</b> The plugin market or index cannot find it?</td>
@@ -127,7 +127,7 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>System and browser</b><br><sub>macOS / Windows / Linux version and browser version<br>e.g. macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.8 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.9 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>Steps to reproduce</b><br><sub>Which step, what you clicked, what you expected, what happened</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>Screenshot</b><br><sub>The frame that best shows the problem</sub></td>
 </tr>
