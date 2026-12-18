@@ -17,6 +17,13 @@
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
 </p>
 
+<p align="center"><b>不是另一个文件窗口，而是 DSH 原生的文件工作台。</b></p>
+</div>
+
+<p>
+浏览、预览、编辑、搜索、Git 状态和多标签终端都在同一个面板；图片、PDF、Office（含旧版 .xls / .doc）与音视频即点即看，文本、Markdown、CSV、JSON 可就地修改，常用文件操作、压缩解压和回收站也一应俱全。文件夹右键即可设为 DSH 工作区，文件拖进当前对话就变成 @ 引用或附件，直接交给 Agent 接着处理——不必复制路径，也不用来回切换访达和 DSH。macOS 与 Windows 均可用；默认访问主目录与 DSH 已登记的工作区，也可按需开启增强访问。</p>
+
+<div align="center">
 <p>
 <a href="#安装方式">安装方式</a> ·
 <a href="#特色功能">特色功能</a> ·

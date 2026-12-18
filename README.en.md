@@ -17,6 +17,13 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
 </p>
 
+<p align="center"><b>Not another file window, but the native file workspace inside DSH.</b></p>
+</div>
+
+<p>
+Browse, preview, edit, search, check Git status and open a multi-tab terminal in one panel; images, PDFs, Office files (including legacy .xls / .doc) and media are one click away, text, Markdown, CSV and JSON can be edited in place, and everyday file actions, archive/extract and the Trash are built in too. Right-click a folder to make it a DSH workspace, or drag a file into the current conversation as an @ reference or attachment and hand it straight to the Agent — no copying paths and no jumping between Finder and DSH. Available on macOS and Windows; default access covers your home folder and registered DSH workspaces, with an optional Enhanced mode.</p>
+
+<div align="center">
 <p>
 <a href="#install">Install</a> ·
 <a href="#features">Features</a> ·
