@@ -5,21 +5,25 @@
  * server's route registration, then drives every route with a fake HTTP
  * request/response pair.
  *
- * Every path the plugin serves is confined to the home directory, so the test
- * works inside a scratch folder under $HOME and moves one file into ~/.Trash.
- * Everything it creates is removed afterwards, including the trashed file.
+ * The default access mode is confined to the home directory plus registered
+ * DSH workspaces; the enhanced mode also permits OS-accessible paths outside
+ * it. The test works inside a scratch folder under $HOME, moves one file into
+ * ~/.Trash, and creates one temporary folder outside $HOME. Everything it
+ * creates is removed afterwards, including the trashed file.
  *
  * Run with: npm test
  */
 
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { homedir } from 'node:os'
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { join, parse } from 'node:path'
+import { homedir, tmpdir } from 'node:os'
 import { apply, inject, __setPlatform, __test } from '../lib/index.js'
 import { readZipForTest } from './zip-helper.mjs'
 
 const SCRATCH = join(homedir(), '.dsh-file-explorer-test')
+process.env.DSH_HOME = join(SCRATCH, 'dsh-home')
 const TRASH = join(homedir(), '.Trash')
+let OUTSIDE = null
 
 /** Routes the plugin registered on the authenticated connection service. */
 const routes = new Map()
@@ -161,7 +165,7 @@ check('recycle bin $I metadata keeps the original path', Boolean(info) && info.o
   await rm(metaPath, { force: true })
 }
 
-check('every route is registered with its methods', routes.size === 39 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+check('every route is registered with its methods', routes.size === 40 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET' && routes.get('/api/file-explorer/access').methods.join() === 'GET,POST', [...routes.keys()].length)
 
 {
   const sample = 'ls /Users/maxbill/数据/工作数据'
@@ -220,6 +224,71 @@ check('every route is registered with its methods', routes.size === 39 && routes
   check('refuses writes outside the root (403)', r.status === 403, r.body.message)
   r = await call('POST', '/rename', { path: homedir(), name: 'x' })
   check('refuses to rename the root (403)', r.status === 403)
+
+  // ---- access mode: host-persisted default $HOME + DSH workspaces, enhanced OS paths ----
+  OUTSIDE = await mkdtemp(join(tmpdir(), 'dsh-file-explorer-outside-'))
+  await writeFile(join(OUTSIDE, 'outside.txt'), 'outside')
+  const outsideHome = !__test.isWithinRoot(homedir(), OUTSIDE)
+  check('path helper does not confuse a prefix sibling with a child', !__test.isWithinRoot(homedir(), homedir() + '2'))
+
+  r = await call('GET', '/access')
+  check('access mode defaults to default on the host', r.status === 200 && r.body.mode === 'default', r.body)
+  check('legacy plugin cookies no longer set the host access mode', __test.accessModeFromRequest(new Request('http://x', { headers: { cookie: 'a=1; dsh-file-explorer-access=enhanced; b=2' } })) === 'default')
+  r = await call('GET', '/list', { path: OUTSIDE })
+  check('default access follows the $HOME boundary before enhanced is enabled', outsideHome ? r.status === 403 : r.status === 200, r.body)
+  if (outsideHome) check('outside-root 403 is tagged for the access guide', r.status === 403 && r.body.code === 'outside-access-scope', r.body)
+  r = await call('GET', '/list', { path: homedir() })
+  check('default breadcrumb root and parent stop at $HOME', r.status === 200 && r.body.root === homedir() && r.body.parent === null, r.body.parent)
+
+  r = await call('POST', '/access', {}, { mode: 'enhanced' })
+  check('POST /access stores enhanced access mode on the host', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  r = await call('GET', '/access')
+  check('GET /access reads back the persisted enhanced mode', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  check('the stored host access mode applies without any plugin cookie', __test.accessModeFromRequest() === 'enhanced')
+  r = await call('GET', '/list', { path: OUTSIDE })
+  check('enhanced access lists a directory outside $HOME', r.status === 200 && r.body.entries.some(e => e.name === 'outside.txt'), r.body)
+  check('enhanced breadcrumb root is the volume root', r.body.root === parse(OUTSIDE).root, r.body.root)
+  r = await call('POST', '/newfile', { path: OUTSIDE, name: 'enhanced.txt' })
+  check('enhanced access writes outside $HOME', r.status === 200, r.body)
+  {
+    const upload = await routes.get('/api/file-explorer/upload').fetch(new Request(
+      'http://127.0.0.1:1/api/file-explorer/upload?path=' + encodeURIComponent(OUTSIDE) + '&name=enhanced-upload.txt',
+      { method: 'POST', body: 'enhanced upload' },
+    ))
+    const body = await upload.json()
+    check('enhanced access also covers the streaming upload branch', upload.status === 200 && body.name === 'enhanced-upload.txt', body)
+  }
+  let accessFile = null
+  try { accessFile = JSON.parse(await readFile(join(process.env.DSH_HOME, 'dsh-file-explorer-access.json'), 'utf8')) } catch { accessFile = null }
+  check('the host access mode is persisted to DSH_HOME', accessFile && accessFile.mode === 'enhanced', accessFile)
+
+  r = await call('POST', '/access', {}, { mode: 'default' })
+  check('POST /access can switch back to the default access mode', r.status === 200 && r.body.mode === 'default', r.body)
+  if (outsideHome) {
+    const outsideReal = await realpath(OUTSIDE)
+    __test.setWorkspaceRegistryForTest({ list: () => [{ path: outsideReal }] })
+    r = await call('GET', '/list', { path: OUTSIDE })
+    check('default access includes a registered DSH workspace outside $HOME', r.status === 200, r.body)
+    check('default breadcrumb stops at the registered workspace root', r.body.root === outsideReal, r.body.root)
+    __test.setWorkspaceRegistryForTest(null)
+    r = await call('GET', '/list', { path: OUTSIDE })
+    check('removing the DSH workspace closes access again', r.status === 403, r.body)
+  } else {
+    __test.setWorkspaceRegistryForTest(null)
+  }
+  if (process.platform !== 'win32') {
+    const link = join(SCRATCH, 'outside-link')
+    await symlink(OUTSIDE, link, 'dir')
+    r = await call('GET', '/list', { path: link })
+    check('a symlink inside $HOME cannot escape the default boundary', r.status === 403, r.body)
+    await rm(link, { force: true })
+  }
+  r = await call('POST', '/access', {}, { mode: 'enhanced' })
+  check('host can re-enable enhanced access before the root-protection check', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  r = await call('POST', '/rename', { path: parse(homedir()).root, name: 'x' })
+  check('enhanced access still refuses to rename a filesystem root', r.status === 403, r.body)
+  r = await call('POST', '/access', {}, { mode: 'default' })
+  check('host access mode returns to default after the boundary checks', r.status === 200 && r.body.mode === 'default', r.body)
 
   // ---- upload / download / archive / extract / git / write ----------------
   const uploadRoute = routes.get('/api/file-explorer/upload')
@@ -289,10 +358,18 @@ check('every route is registered with its methods', routes.size === 39 && routes
   check('Windows trash sends files to the Recycle Bin', winTrashFile.kind === 'recycle-bin' && winTrashFile.args.join(' ').indexOf('DeleteFile') !== -1 && winTrashFile.args.join(' ').indexOf('SendToRecycleBin') !== -1, winTrashFile.command)
   check('Windows trash sends folders to the Recycle Bin', winTrashDir.args.join(' ').indexOf('DeleteDirectory') !== -1, winTrashDir.args.length)
 
+  await writeFile(join(SCRATCH, 'desktop.ini'), '[.ShellClassInfo]')
+  r = await call('GET', '/list', { path: SCRATCH })
+  check('non-Windows can still list a regular desktop.ini file', r.status === 200 && r.body.entries.some(e => e.name === 'desktop.ini'), r.body.entries?.map(e => e.name))
   __setPlatform('win32')
+  r = await call('GET', '/list', { path: SCRATCH })
+  check('win32 hides desktop.ini from the file listing even when hidden files are shown', r.status === 200 && r.body.entries.every(e => e.name.toLowerCase() !== 'desktop.ini'), r.body.entries?.map(e => e.name))
+  r = await call('GET', '/search', { path: SCRATCH, query: 'desktop', hidden: '1' })
+  check('win32 hides desktop.ini from filename search too', r.status === 200 && r.body.hits.every(e => e.name.toLowerCase() !== 'desktop.ini'), r.body.hits?.map(e => e.name))
   r = await call('POST', '/mkdir', { path: SCRATCH, name: 'bad:name' })
   check('win32 refuses names with reserved characters (400)', r.status === 400, r.body)
   __setPlatform(null)
+  await rm(join(SCRATCH, 'desktop.ini'), { force: true })
 
   const legacyBlocks = __test.legacyDocumentBlocks('栏目\t状态\n测试栏目\t启用\n\n后续段落')
   check('groups legacy .doc tab tables into a table block', legacyBlocks.length === 2 && legacyBlocks[0].type === 'table' && legacyBlocks[0].rows?.[1]?.[0] === '测试栏目' && legacyBlocks[1].text === '后续段落', legacyBlocks)
@@ -319,6 +396,7 @@ check('every route is registered with its methods', routes.size === 39 && routes
   console.log('\n' + (results.length - results.filter(item => item.ok).length) + ' failed / ' + results.length + ' checks')
 
   await rm(SCRATCH, { recursive: true, force: true })
+  if (OUTSIDE) await rm(OUTSIDE, { recursive: true, force: true })
   for (const name of await readdir(TRASH).catch(() => [])) {
     if (/renamed|dsh-file-explorer-test/.test(name)) await rm(join(TRASH, name), { recursive: true, force: true })
   }

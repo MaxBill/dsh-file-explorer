@@ -17,6 +17,13 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
 </p>
 
+<p align="center"><b>Not another file window, but the native file workspace inside DSH.</b></p>
+</div>
+
+<p>
+Browse, preview, edit, search, check Git status and open a multi-tab terminal in one panel; images, PDFs, Office files (including legacy .xls / .doc) and media are one click away, text, Markdown, CSV and JSON can be edited in place, and everyday file actions, archive/extract and the Trash are built in too. Right-click a folder to make it a DSH workspace, or drag a file into the current conversation as an @ reference or attachment and hand it straight to the Agent — no copying paths and no jumping between Finder and DSH. Available on macOS and Windows; default access covers your home folder and registered DSH workspaces, with an optional Enhanced mode.</p>
+
+<div align="center">
 <p>
 <a href="#install">Install</a> ·
 <a href="#features">Features</a> ·
@@ -102,8 +109,8 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 <td align="center" width="50%"><b>Answer</b></td>
 </tr>
 <tr>
-<td width="50%"><b>A:</b> Why can I only browse my home folder, and not <code>/etc</code> or <code>/tmp</code>?</td>
-<td width="50%"><b>Q:</b> Safety boundary: the browse root is fixed to <code>$HOME</code>; requests outside it fail with a read error</td>
+<td width="50%"><b>A:</b> Can’t open a DSH workspace, another drive, or folders such as <code>/etc</code> or <code>/tmp</code>?</td>
+<td width="50%"><b>Q:</b> By default you can browse your home folder + workspaces registered in DSH (plus Trash). Go to Settings → Startup → Plugin startup settings and switch to “Enhanced” to reach every folder the OS allows; applies immediately after confirmation</td>
 </tr>
 <tr>
 <td width="50%"><b>A:</b> The plugin market or index cannot find it?</td>
@@ -127,7 +134,7 @@ Browse, preview, edit, manage and open a terminal on your files, and hand them t
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>System and browser</b><br><sub>macOS / Windows / Linux version and browser version<br>e.g. macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.8 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>Version info</b><br><sub>Plugin version (More → Options) and DSH version<br>e.g. plugin 1.4.9 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>Steps to reproduce</b><br><sub>Which step, what you clicked, what you expected, what happened</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>Screenshot</b><br><sub>The frame that best shows the problem</sub></td>
 </tr>

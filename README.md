@@ -17,6 +17,13 @@
 <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-22a06b?style=flat-square" alt="node">
 </p>
 
+<p align="center"><b>不是另一个文件窗口，而是 DSH 原生的文件工作台。</b></p>
+</div>
+
+<p>
+浏览、预览、编辑、搜索、Git 状态和多标签终端都在同一个面板；图片、PDF、Office（含旧版 .xls / .doc）与音视频即点即看，文本、Markdown、CSV、JSON 可就地修改，常用文件操作、压缩解压和回收站也一应俱全。文件夹右键即可设为 DSH 工作区，文件拖进当前对话就变成 @ 引用或附件，直接交给 Agent 接着处理——不必复制路径，也不用来回切换访达和 DSH。macOS 与 Windows 均可用；默认访问主目录与 DSH 已登记的工作区，也可按需开启增强访问。</p>
+
+<div align="center">
 <p>
 <a href="#安装方式">安装方式</a> ·
 <a href="#特色功能">特色功能</a> ·
@@ -102,8 +109,8 @@
 <td align="center" width="50%"><b>回答</b></td>
 </tr>
 <tr>
-<td width="50%"><b>A：</b>为什么只能浏览主目录，打不开 <code>/etc</code>、<code>/tmp</code> 等系统目录？</td>
-<td width="50%"><b>Q：</b>安全边界：浏览根固定为 <code>$HOME</code>，越界请求直接读取失败提示</td>
+<td width="50%"><b>A：</b>打不开 DSH 工作区、其他盘符或 <code>/etc</code>、<code>/tmp</code> 等目录？</td>
+<td width="50%"><b>Q：</b>默认访问主目录 + DSH 已登记的工作区（另含回收站）；到「设置 → 启动与恢复 → 插件启动设置」切到「增强」即可访问系统权限内的全部目录，确认后立即生效</td>
 </tr>
 <tr>
 <td width="50%"><b>A：</b>插件市场 / 索引源搜不到该插件？</td>
@@ -127,7 +134,7 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-system.svg" width="24" height="24" alt=""><br><b>系统与浏览器</b><br><sub>macOS / Windows / Linux 及版本、浏览器版本<br>例：macOS 14.6 / Chrome 130</sub></td>
-<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.8 / DSH 1.x</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/icons/info-version.svg" width="24" height="24" alt=""><br><b>版本信息</b><br><sub>插件版本（更多 → 选项）与 DSH 版本<br>例：插件 1.4.9 / DSH 1.x</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-steps.svg" width="24" height="24" alt=""><br><b>复现步骤</b><br><sub>哪一步、点了什么、期望什么、实际什么</sub></td>
 <td align="center" valign="top" width="25%"><img src="docs/icons/info-shot.svg" width="24" height="24" alt=""><br><b>报错截图</b><br><sub>能说明问题的那一帧最好</sub></td>
 </tr>
