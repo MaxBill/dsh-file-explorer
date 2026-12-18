@@ -21,6 +21,7 @@ import { apply, inject, __setPlatform, __test } from '../lib/index.js'
 import { readZipForTest } from './zip-helper.mjs'
 
 const SCRATCH = join(homedir(), '.dsh-file-explorer-test')
+process.env.DSH_HOME = join(SCRATCH, 'dsh-home')
 const TRASH = join(homedir(), '.Trash')
 let OUTSIDE = null
 
@@ -164,7 +165,7 @@ check('recycle bin $I metadata keeps the original path', Boolean(info) && info.o
   await rm(metaPath, { force: true })
 }
 
-check('every route is registered with its methods', routes.size === 39 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET', [...routes.keys()].length)
+check('every route is registered with its methods', routes.size === 40 && routes.get('/api/file-explorer/list').methods.join() === 'GET' && routes.get('/api/file-explorer/trash').methods.join() === 'POST' && routes.get('/api/file-explorer/shortcuts').methods.join() === 'GET' && routes.get('/api/file-explorer/access').methods.join() === 'GET,POST', [...routes.keys()].length)
 
 {
   const sample = 'ls /Users/maxbill/数据/工作数据'
@@ -224,31 +225,45 @@ check('every route is registered with its methods', routes.size === 39 && routes
   r = await call('POST', '/rename', { path: homedir(), name: 'x' })
   check('refuses to rename the root (403)', r.status === 403)
 
-  // ---- access mode: default $HOME + DSH workspaces, enhanced OS paths ----
+  // ---- access mode: host-persisted default $HOME + DSH workspaces, enhanced OS paths ----
   OUTSIDE = await mkdtemp(join(tmpdir(), 'dsh-file-explorer-outside-'))
   await writeFile(join(OUTSIDE, 'outside.txt'), 'outside')
   const outsideHome = !__test.isWithinRoot(homedir(), OUTSIDE)
   check('path helper does not confuse a prefix sibling with a child', !__test.isWithinRoot(homedir(), homedir() + '2'))
-  check('reads the enhanced access cookie among other cookies', __test.accessModeFromRequest(new Request('http://x', { headers: { cookie: 'a=1; dsh-file-explorer-access=enhanced; b=2' } })) === 'enhanced')
-  check('ignores a non-enhanced access cookie', __test.accessModeFromRequest(new Request('http://x', { headers: { cookie: 'dsh-file-explorer-access=default' } })) === 'default')
 
+  r = await call('GET', '/access')
+  check('access mode defaults to default on the host', r.status === 200 && r.body.mode === 'default', r.body)
+  check('legacy plugin cookies no longer set the host access mode', __test.accessModeFromRequest(new Request('http://x', { headers: { cookie: 'a=1; dsh-file-explorer-access=enhanced; b=2' } })) === 'default')
   r = await call('GET', '/list', { path: OUTSIDE })
   check('default access follows the $HOME boundary before enhanced is enabled', outsideHome ? r.status === 403 : r.status === 200, r.body)
+  if (outsideHome) check('outside-root 403 is tagged for the access guide', r.status === 403 && r.body.code === 'outside-access-scope', r.body)
   r = await call('GET', '/list', { path: homedir() })
   check('default breadcrumb root and parent stop at $HOME', r.status === 200 && r.body.root === homedir() && r.body.parent === null, r.body.parent)
-  r = await call('GET', '/list', { path: OUTSIDE }, undefined, { cookie: 'dsh-file-explorer-access=enhanced' })
+
+  r = await call('POST', '/access', {}, { mode: 'enhanced' })
+  check('POST /access stores enhanced access mode on the host', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  r = await call('GET', '/access')
+  check('GET /access reads back the persisted enhanced mode', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  check('the stored host access mode applies without any plugin cookie', __test.accessModeFromRequest() === 'enhanced')
+  r = await call('GET', '/list', { path: OUTSIDE })
   check('enhanced access lists a directory outside $HOME', r.status === 200 && r.body.entries.some(e => e.name === 'outside.txt'), r.body)
   check('enhanced breadcrumb root is the volume root', r.body.root === parse(OUTSIDE).root, r.body.root)
-  r = await call('POST', '/newfile', { path: OUTSIDE, name: 'enhanced.txt' }, undefined, { cookie: 'dsh-file-explorer-access=enhanced' })
+  r = await call('POST', '/newfile', { path: OUTSIDE, name: 'enhanced.txt' })
   check('enhanced access writes outside $HOME', r.status === 200, r.body)
   {
     const upload = await routes.get('/api/file-explorer/upload').fetch(new Request(
       'http://127.0.0.1:1/api/file-explorer/upload?path=' + encodeURIComponent(OUTSIDE) + '&name=enhanced-upload.txt',
-      { method: 'POST', headers: { cookie: 'dsh-file-explorer-access=enhanced' }, body: 'enhanced upload' },
+      { method: 'POST', body: 'enhanced upload' },
     ))
     const body = await upload.json()
     check('enhanced access also covers the streaming upload branch', upload.status === 200 && body.name === 'enhanced-upload.txt', body)
   }
+  let accessFile = null
+  try { accessFile = JSON.parse(await readFile(join(process.env.DSH_HOME, 'dsh-file-explorer-access.json'), 'utf8')) } catch { accessFile = null }
+  check('the host access mode is persisted to DSH_HOME', accessFile && accessFile.mode === 'enhanced', accessFile)
+
+  r = await call('POST', '/access', {}, { mode: 'default' })
+  check('POST /access can switch back to the default access mode', r.status === 200 && r.body.mode === 'default', r.body)
   if (outsideHome) {
     const outsideReal = await realpath(OUTSIDE)
     __test.setWorkspaceRegistryForTest({ list: () => [{ path: outsideReal }] })
@@ -268,8 +283,12 @@ check('every route is registered with its methods', routes.size === 39 && routes
     check('a symlink inside $HOME cannot escape the default boundary', r.status === 403, r.body)
     await rm(link, { force: true })
   }
-  r = await call('POST', '/rename', { path: parse(homedir()).root, name: 'x' }, undefined, { cookie: 'dsh-file-explorer-access=enhanced' })
+  r = await call('POST', '/access', {}, { mode: 'enhanced' })
+  check('host can re-enable enhanced access before the root-protection check', r.status === 200 && r.body.mode === 'enhanced', r.body)
+  r = await call('POST', '/rename', { path: parse(homedir()).root, name: 'x' })
   check('enhanced access still refuses to rename a filesystem root', r.status === 403, r.body)
+  r = await call('POST', '/access', {}, { mode: 'default' })
+  check('host access mode returns to default after the boundary checks', r.status === 200 && r.body.mode === 'default', r.body)
 
   // ---- upload / download / archive / extract / git / write ----------------
   const uploadRoute = routes.get('/api/file-explorer/upload')

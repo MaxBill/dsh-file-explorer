@@ -110,7 +110,7 @@ Browse, preview, edit, search, check Git status and open a multi-tab terminal in
 </tr>
 <tr>
 <td width="50%"><b>A:</b> Can’t open a DSH workspace, another drive, or folders such as <code>/etc</code> or <code>/tmp</code>?</td>
-<td width="50%"><b>Q:</b> By default you can browse your home folder + workspaces registered in DSH (plus Trash). Go to Settings → Startup → Plugin startup settings and switch to “Enhanced” to reach every folder the OS allows; reopen File Explorer to apply</td>
+<td width="50%"><b>Q:</b> By default you can browse your home folder + workspaces registered in DSH (plus Trash). Go to Settings → Startup → Plugin startup settings and switch to “Enhanced” to reach every folder the OS allows; applies immediately after confirmation</td>
 </tr>
 <tr>
 <td width="50%"><b>A:</b> The plugin market or index cannot find it?</td>
