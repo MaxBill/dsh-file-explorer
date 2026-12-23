@@ -14,8 +14,8 @@
  * Run with: npm test
  */
 
-import { mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
-import { join, parse } from 'node:path'
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { dirname, join, parse } from 'node:path'
 import { homedir, tmpdir } from 'node:os'
 import { apply, inject, __setPlatform, __test } from '../lib/index.js'
 import { readZipForTest } from './zip-helper.mjs'
@@ -318,18 +318,52 @@ check('every route is registered with its methods', routes.size === 40 && routes
   await mkdir(join(SCRATCH, 'zipped'), { recursive: true })
   await writeFile(join(SCRATCH, 'zipped', 'one.txt'), 'first file\n')
   await writeFile(join(SCRATCH, 'zipped', 'two.txt'), 'second file\n')
+  await mkdir(join(SCRATCH, 'zipped', 'empty-folder'), { recursive: true })
   r = await call('POST', '/archive', {}, { sources: [join(SCRATCH, 'zipped')] })
   check('archive zips a folder beside itself', r.status === 200 && /\.zip$/.test(r.body.path), r.body)
   const archivePath = r.body?.path
   const archiveEntries = readZipForTest(await readFile(archivePath))
   check('archive holds every file', archiveEntries.has('zipped/one.txt') && archiveEntries.has('zipped/two.txt'), [...archiveEntries.keys()])
   check('archive round-trips the bytes', String(archiveEntries.get('zipped/one.txt')) === 'first file\n', String(archiveEntries.get('zipped/one.txt')))
+  check('archive stores the empty directory', archiveEntries.has('zipped/empty-folder/'), [...archiveEntries.keys()])
 
   r = await call('POST', '/extract', {}, { path: archivePath })
-  check('extract unpacks beside the archive', r.status === 200 && r.body.files === 2 && r.body.skipped === 1, r.body)
+  check('extract unpacks beside the archive', r.status === 200 && r.body.files === 2 && r.body.skipped === 0, r.body)
   check('extract restores the file contents', (await readFile(join(r.body.path, 'zipped', 'one.txt'), 'utf8')) === 'first file\n')
+  check('extract recreates the empty directory', r.status === 200 && (await stat(join(r.body.path, 'zipped', 'empty-folder'))).isDirectory(), r.body)
 
+  const extractTarget = join(SCRATCH, 'extract-target')
+  await mkdir(extractTarget, { recursive: true })
+  r = await call('POST', '/extract', {}, { path: archivePath, target: extractTarget })
+  check('extract into a target creates its folder inside that target', r.status === 200 && dirname(r.body.path) === await realpath(extractTarget), r.body)
+  check('extract into a target restores the file there', r.status === 200 && (await readFile(join(r.body.path, 'zipped', 'one.txt'), 'utf8')) === 'first file\n', r.body)
 
+  const appendedZip = join(SCRATCH, 'appended-new.zip')
+  await writeFile(join(SCRATCH, 'append-new.txt'), 'new into archive\n')
+  r = await call('POST', '/archive-add', {}, { sources: [join(SCRATCH, 'append-new.txt')], target: appendedZip })
+  check('archive-add creates a missing target archive', r.status === 200 && r.body.path === await realpath(appendedZip), r.body)
+  let appendedEntries = readZipForTest(await readFile(appendedZip))
+  check('archive-add created archive contains the new file', String(appendedEntries.get('append-new.txt')) === 'new into archive\n', [...appendedEntries.keys()])
+  await writeFile(join(SCRATCH, 'append-second.txt'), 'second addition\n')
+  r = await call('POST', '/archive-add', {}, { sources: [join(SCRATCH, 'append-second.txt')], target: appendedZip })
+  appendedEntries = readZipForTest(await readFile(appendedZip))
+  check('archive-add to an existing archive adds the new file', r.status === 200 && appendedEntries.has('append-new.txt') && String(appendedEntries.get('append-second.txt')) === 'second addition\n', r.body)
+
+  const manyDir = join(SCRATCH, 'many-files')
+  await mkdir(manyDir, { recursive: true })
+  for (let i = 0; i < 5000; i += 1) await writeFile(join(manyDir, 'f' + i + '.txt'), '')
+  r = await call('POST', '/archive', {}, { sources: [manyDir] })
+  check('archive refuses an over-limit entry count', r.status === 413 && /limit/i.test(r.body.message), r.body)
+  await rm(join(manyDir, 'f4999.txt'), { force: true })
+  r = await call('POST', '/archive', {}, { sources: [manyDir] })
+  check('archive accepts exactly the 5000-entry limit', r.status === 200 && r.body.entries === 5000 && r.body.truncated === false, r.body)
+
+  const unsupportedZip = Buffer.from(await readFile(archivePath))
+  const centralStart = unsupportedZip.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]))
+  if (centralStart >= 0) unsupportedZip.writeUInt16LE(12, centralStart + 10)
+  await writeFile(join(SCRATCH, 'unsupported-compression.zip'), unsupportedZip)
+  r = await call('POST', '/extract', {}, { path: join(SCRATCH, 'unsupported-compression.zip') })
+  check('extract rejects unsupported zip compression', r.status === 415 && /compression/i.test(r.body.message), r.body)
 
   // ---- /env: is the browser on the host machine? ----
   const localEnv = await call('GET', '/env', {}, undefined, { host: '127.0.0.1:3080' })
