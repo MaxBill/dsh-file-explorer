@@ -228,6 +228,7 @@ check('every route is registered with its methods', routes.size === 40 && routes
   // ---- access mode: host-persisted default $HOME + DSH workspaces, enhanced OS paths ----
   OUTSIDE = await mkdtemp(join(tmpdir(), 'dsh-file-explorer-outside-'))
   await writeFile(join(OUTSIDE, 'outside.txt'), 'outside')
+  await mkdir(join(OUTSIDE, 'extra'), { recursive: true })
   const outsideHome = !__test.isWithinRoot(homedir(), OUTSIDE)
   check('path helper does not confuse a prefix sibling with a child', !__test.isWithinRoot(homedir(), homedir() + '2'))
 
@@ -236,7 +237,13 @@ check('every route is registered with its methods', routes.size === 40 && routes
   check('legacy plugin cookies no longer set the host access mode', __test.accessModeFromRequest(new Request('http://x', { headers: { cookie: 'a=1; dsh-file-explorer-access=enhanced; b=2' } })) === 'default')
   r = await call('GET', '/list', { path: OUTSIDE })
   check('default access follows the $HOME boundary before enhanced is enabled', outsideHome ? r.status === 403 : r.status === 200, r.body)
-  if (outsideHome) check('outside-root 403 is tagged for the access guide', r.status === 403 && r.body.code === 'outside-access-scope', r.body)
+  if (outsideHome) {
+    check('outside-root 403 is tagged for the access guide', r.status === 403 && r.body.code === 'outside-access-scope', r.body)
+    for (const route of ['/read', '/document', '/sheet', '/stat', '/raw']) {
+      const preview = await call('GET', route, { path: join(OUTSIDE, 'outside.txt') })
+      check('preview route ' + route + ' keeps the outside-access-scope code', preview.status === 403 && preview.body && preview.body.code === 'outside-access-scope', preview.body)
+    }
+  }
   r = await call('GET', '/list', { path: homedir() })
   check('default breadcrumb root and parent stop at $HOME', r.status === 200 && r.body.root === homedir() && r.body.parent === null, r.body.parent)
 
@@ -270,6 +277,17 @@ check('every route is registered with its methods', routes.size === 40 && routes
     r = await call('GET', '/list', { path: OUTSIDE })
     check('default access includes a registered DSH workspace outside $HOME', r.status === 200, r.body)
     check('default breadcrumb stops at the registered workspace root', r.body.root === outsideReal, r.body.root)
+    check('legacy 0.3 workspace paths are still accepted', __test.registeredWorkspaceRoots().includes(outsideReal), __test.registeredWorkspaceRoots())
+    const outsideExtra = join(OUTSIDE, 'extra')
+    const outsideExtraReal = await realpath(outsideExtra)
+    __test.setWorkspaceRegistryForTest({
+      list: () => [{ defaultEnvironmentId: 'env-outside' }],
+      environments: { require: (id) => id === 'env-outside' ? { resources: [{ kind: 'dir', path: outsideReal }, { kind: 'dir', path: outsideExtraReal }] } : null },
+    })
+    const envRoots = __test.registeredWorkspaceRoots()
+    check('DSH 0.4 workspace environments contribute all directory resources', envRoots.includes(outsideReal) && envRoots.includes(outsideExtraReal), envRoots)
+    r = await call('GET', '/list', { path: OUTSIDE })
+    check('DSH 0.4 environment roots open outside-HOME workspaces by default', r.status === 200, r.body)
     __test.setWorkspaceRegistryForTest(null)
     r = await call('GET', '/list', { path: OUTSIDE })
     check('removing the DSH workspace closes access again', r.status === 403, r.body)
@@ -282,6 +300,11 @@ check('every route is registered with its methods', routes.size === 40 && routes
     r = await call('GET', '/list', { path: link })
     check('a symlink inside $HOME cannot escape the default boundary', r.status === 403, r.body)
     await rm(link, { force: true })
+    const fileLink = join(SCRATCH, 'outside-file.txt')
+    await symlink(join(OUTSIDE, 'outside.txt'), fileLink, 'file')
+    r = await call('GET', '/read', { path: fileLink })
+    check('previewing a symlinked file outside $HOME returns the access-guide code', r.status === 403 && r.body.code === 'outside-access-scope', r.body)
+    await rm(fileLink, { force: true })
   }
   r = await call('POST', '/access', {}, { mode: 'enhanced' })
   check('host can re-enable enhanced access before the root-protection check', r.status === 200 && r.body.mode === 'enhanced', r.body)

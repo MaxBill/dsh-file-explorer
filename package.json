@@ -1,6 +1,6 @@
 {
   "name": "@maxbill/dsh-file-explorer",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "description": "文件管理器：DSH里的文件工作台——文件浏览、预览、编辑、操作、开终端、把文件交给 Agent，一个面板全部搞定。 · File Explorer: the file workbench inside DSH — browse, preview, edit and organise files, open a terminal, and hand files to your agent. One panel does it all.",
   "type": "module",
   "main": "lib/index.js",
@@ -47,7 +47,8 @@
     "url": "https://github.com/MaxBill/dsh-file-explorer/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.4 || >=0.4.0-rc.2"
   },
   "scripts": {
     "test": "node test/host-api.test.mjs"
