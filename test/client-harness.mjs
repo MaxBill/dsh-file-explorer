@@ -15,7 +15,7 @@ export function memoryStorage() {
   }
 }
 
-export async function loadClient() {
+export async function loadClient(options = {}) {
   let definition = null
   const win = {
     __ModuleLoader__: { load: (value) => { definition = value } },
@@ -25,7 +25,7 @@ export async function loadClient() {
   }
   const here = path.dirname(fileURLToPath(import.meta.url))
   const source = await readFile(path.join(here, '..', 'lib', 'client.js'), 'utf8')
-  new Function('window', 'document', source)(win, undefined)
+  new Function('window', 'document', source)(win, options.document)
   if (definition === null) throw new Error('client.js did not register a module definition')
   const noop = () => {}
   const fakeReact = {
